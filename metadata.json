@@ -1,0 +1,7 @@
+{
+  "name": "NayaGram Web",
+  "description": "Fast, privacy-focused web messaging client inspired by NayaGram Android, featuring real-time chat workspace, Voice Studio Pro DSP, Text-to-Voice, and NayaGram Guard RFC 6238 2FA.",
+  "requestFramePermissions": [
+    "microphone"
+  ]
+}
