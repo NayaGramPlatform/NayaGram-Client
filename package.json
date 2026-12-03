@@ -1,5 +1,5 @@
 {
-  "name": "nayagram-web",
+  "name": "payagram-web",
   "private": true,
   "version": "4.26.91",
   "type": "module",
@@ -21,6 +21,7 @@
     "@vitejs/plugin-react": "^4.4.1",
     "tailwindcss": "^4.1.7",
     "typescript": "^5.8.3",
-    "vite": "^6.3.5"
+    "vite": "^6.3.5",
+    "vite-plugin-pwa": "^2.0.0"
   }
 }

@@ -125,7 +125,7 @@ export const GuardModal: React.FC<GuardModalProps> = ({
             <ShieldCheck className="w-5 h-5 text-sky-600 dark:text-sky-400" />
             <div>
               <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                NayaGram Guard
+                PayaGram Guard
               </h2>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 RFC 6238 HMAC-SHA1 2FA Vault · Next rotation in{' '}
@@ -145,7 +145,7 @@ export const GuardModal: React.FC<GuardModalProps> = ({
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close NayaGram Guard"
+              aria-label="Close PayaGram Guard"
               className="p-2 rounded-lg text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800"
             >
               <X className="w-4 h-4" />
@@ -185,7 +185,7 @@ export const GuardModal: React.FC<GuardModalProps> = ({
                   type="text"
                   value={issuer}
                   onChange={(e) => setIssuer(e.target.value)}
-                  placeholder="Issuer (e.g. NayaGram Cloud)"
+                  placeholder="Issuer (e.g. PayaGram Cloud)"
                   className="px-3 py-2 text-sm rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100"
                 />
                 <input

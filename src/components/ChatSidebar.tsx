@@ -17,6 +17,7 @@ interface ChatSidebarProps {
   onCreateChat: (title: string, kind: ChatKind) => void;
   onOpenGuard: () => void;
   onOpenSettings: () => void;
+  onOpenDownload: () => void;
 }
 
 const FOLDERS: { id: ChatFolder; label: string }[] = [
@@ -34,6 +35,7 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({
   onCreateChat,
   onOpenGuard,
   onOpenSettings,
+  onOpenDownload,
 }) => {
   const [search, setSearch] = useState('');
   const [folder, setFolder] = useState<ChatFolder>('all');
@@ -276,15 +278,22 @@ export const ChatSidebar: React.FC<ChatSidebarProps> = ({
       <div className="sm:hidden px-3 py-2 border-t border-slate-200 dark:border-slate-800 flex items-center justify-around gap-2 bg-slate-50 dark:bg-slate-900">
         <button
           type="button"
-          onClick={onOpenGuard}
-          className="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 rounded-md hover:bg-slate-200/70 dark:hover:bg-slate-800 whitespace-nowrap"
+          onClick={onOpenDownload}
+          className="px-2.5 py-1.5 text-xs font-medium text-sky-600 dark:text-sky-400 rounded-md hover:bg-slate-200/70 dark:hover:bg-slate-800 whitespace-nowrap"
         >
-          NayaGram Guard
+          Download
+        </button>
+        <button
+          type="button"
+          onClick={onOpenGuard}
+          className="px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 rounded-md hover:bg-slate-200/70 dark:hover:bg-slate-800 whitespace-nowrap"
+        >
+          Guard 2FA
         </button>
         <button
           type="button"
           onClick={onOpenSettings}
-          className="px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 rounded-md hover:bg-slate-200/70 dark:hover:bg-slate-800 whitespace-nowrap"
+          className="px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-200 rounded-md hover:bg-slate-200/70 dark:hover:bg-slate-800 whitespace-nowrap"
         >
           Settings
         </button>

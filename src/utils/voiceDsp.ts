@@ -223,7 +223,7 @@ export function playVoiceWithDsp(params: {
 
   activeStopper = cleanup;
 
-  // Build NayaGram Voice Studio Pro DSP Graph:
+  // Build PayaGram Voice Studio Pro DSP Graph:
   // Input -> 95Hz HPF (Noise Gate stage) -> Compressor (soft-knee gate) -> Character Filter/DSP -> Master Gain -> Destination
   const masterGain = ctx.createGain();
   masterGain.gain.value = 0.85;

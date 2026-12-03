@@ -40,7 +40,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
       <div className="w-full max-w-lg max-h-[90vh] flex flex-col rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
         <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
           <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-            NayaGram Settings
+            PayaGram Settings
           </h2>
           <button
             type="button"
@@ -137,7 +137,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   Local Passcode Lock
                 </p>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  Require 4-digit PIN to unlock NayaGram Web
+                  Require 4-digit PIN to unlock PayaGram Web
                 </p>
               </div>
               <input
@@ -199,24 +199,13 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
             <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 space-y-1.5 text-xs text-slate-600 dark:text-slate-300">
               <p>
                 <span className="font-semibold text-slate-900 dark:text-slate-100">
-                  NayaGram Platform
+                  PayaGram Messenger
                 </span>{' '}
-                · Engineered for Bangladesh & global privacy (Rangpur / Dhaka, Bangladesh) ·{' '}
-                <a
-                  href="https://github.com/NayaGramPlatform/NayaGram-Client"
-                  target="_blank"
-                  rel="noreferrer"
-                  className="inline-flex items-center gap-0.5 text-sky-600 dark:text-sky-400 hover:underline"
-                >
-                  NayaGram-Client
-                  <ExternalLink className="w-3 h-3" />
-                </a>
-              </p>
-              <p>
+                (<span className="font-mono-tabular">org.payagram.platform</span>) · Maintained by{' '}
                 <span className="font-semibold text-slate-900 dark:text-slate-100">
                   MD RABBI MIA
                 </span>{' '}
-                (@rabbinfo) · Maintainer of{' '}
+                (@rabbinfo) ·{' '}
                 <a
                   href="https://github.com/rabbinfo/PayaGramAndroid-"
                   target="_blank"
@@ -224,6 +213,22 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                   className="inline-flex items-center gap-0.5 text-sky-600 dark:text-sky-400 hover:underline"
                 >
                   PayaGramAndroid
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+              </p>
+              <p>
+                Credits to{' '}
+                <span className="font-semibold text-slate-900 dark:text-slate-100">
+                  NayaGram Platform
+                </span>{' '}
+                (Rangpur / Dhaka, Bangladesh) ·{' '}
+                <a
+                  href="https://github.com/NayaGramPlatform/NayaGram-Client"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-0.5 text-sky-600 dark:text-sky-400 hover:underline"
+                >
+                  NayaGram-Client
                   <ExternalLink className="w-3 h-3" />
                 </a>
               </p>

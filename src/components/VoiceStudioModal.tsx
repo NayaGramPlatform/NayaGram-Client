@@ -34,7 +34,7 @@ export const VoiceStudioModal: React.FC<VoiceStudioModalProps> = ({
   const [selectedModelId, setSelectedModelId] = useState<VoiceModelId>('real');
   const [tuning, setTuning] = useState<VoiceTuning>(getVoiceModel('real').defaultTuning);
   const [ttsText, setTtsText] = useState(
-    'Hello from NayaGram Voice Studio Pro! Testing clean 95 Hz noise-gated vocal DSP.'
+    'Hello from PayaGram Voice Studio Pro! Testing clean 95 Hz noise-gated vocal DSP.'
   );
   const [isPlayingPreview, setIsPlayingPreview] = useState(false);
   const [previewProgress, setPreviewProgress] = useState(0);
@@ -87,8 +87,8 @@ export const VoiceStudioModal: React.FC<VoiceStudioModalProps> = ({
       audioUrl: mode === 'mic' && recordedAudioUrl ? recordedAudioUrl : undefined,
       transcript:
         mode === 'tts'
-          ? ttsText.trim() || 'NayaGram Voice Studio Pro audio preview.'
-          : 'NayaGram Voice Studio Pro live English voice character demo.',
+          ? ttsText.trim() || 'PayaGram Voice Studio Pro audio preview.'
+          : 'PayaGram Voice Studio Pro live English voice character demo.',
       durationSec: mode === 'mic' && recordSeconds > 0 ? recordSeconds : 3.2,
       onProgress: (p) => setPreviewProgress(p),
       onEnded: () => {
@@ -356,7 +356,7 @@ export const VoiceStudioModal: React.FC<VoiceStudioModalProps> = ({
                   <button
                     type="button"
                     onClick={() =>
-                      setTtsText('কেমন আছেন? নয়াগ্রাম ভয়েস স্টুডিও থেকে শুভেচ্ছা।')
+                      setTtsText('কেমন আছেন? পেয়াগ্রাম ভয়েস স্টুডিও থেকে শুভেচ্ছা।')
                     }
                     className="text-xs text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap shrink-0"
                   >
@@ -366,7 +366,7 @@ export const VoiceStudioModal: React.FC<VoiceStudioModalProps> = ({
                     type="button"
                     onClick={() =>
                       setTtsText(
-                        'Hello from NayaGram Voice Studio Pro! Testing clean 95 Hz noise-gated vocal DSP.'
+                        'Hello from PayaGram Voice Studio Pro! Testing clean 95 Hz noise-gated vocal DSP.'
                       )
                     }
                     className="text-xs text-slate-500 hover:underline whitespace-nowrap shrink-0"

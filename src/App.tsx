@@ -1,10 +1,13 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { Lock, Mic, Moon, Settings, ShieldCheck, Sun } from 'lucide-react';
+import { Download, Lock, Mic, Moon, Settings, ShieldCheck, Sun } from 'lucide-react';
 import { ChatSidebar } from './components/ChatSidebar';
 import { ChatThread } from './components/ChatThread';
 import { VoiceStudioModal } from './components/VoiceStudioModal';
 import { GuardModal } from './components/GuardModal';
 import { SettingsModal } from './components/SettingsModal';
+import { DownloadModal } from './components/DownloadModal';
+import { usePWAInstall } from './hooks/usePWAInstall';
+import { useOnlineStatus } from './hooks/useOnlineStatus';
 import {
   INITIAL_CHATS,
   INITIAL_SETTINGS,
@@ -20,9 +23,9 @@ import {
 } from './types';
 
 const STORAGE_KEYS = {
-  chats: 'nayagram_web_chats_v2',
-  totp: 'nayagram_web_totp_v2',
-  settings: 'nayagram_web_settings_v2',
+  chats: 'payagram_web_chats_v3',
+  totp: 'payagram_web_totp_v3',
+  settings: 'payagram_web_settings_v3',
 };
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -61,6 +64,10 @@ export function App() {
   const [voiceStudioOpen, setVoiceStudioOpen] = useState(false);
   const [guardOpen, setGuardOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
+  const [downloadOpen, setDownloadOpen] = useState(false);
+
+  const { isInstallable, isInstalled, isIOS, install } = usePWAInstall();
+  const isOnline = useOnlineStatus();
 
   const [isLocked, setIsLocked] = useState<boolean>(
     () => loadJson(STORAGE_KEYS.settings, INITIAL_SETTINGS).passcodeEnabled
@@ -120,7 +127,7 @@ export function App() {
             ? '2 members'
             : 'last seen recently',
       kind,
-      initials: initials || 'NG',
+      initials: initials || 'PG',
       avatarColor: color,
       unreadCount: 0,
       messages: [
@@ -293,7 +300,7 @@ export function App() {
             </div>
             <div>
               <h1 className="text-base font-semibold text-slate-900 dark:text-slate-100">
-                NayaGram Locked
+                PayaGram Locked
               </h1>
               <p className="text-xs text-slate-500 dark:text-slate-400">
                 Enter your passcode to unlock messages
@@ -353,7 +360,7 @@ export function App() {
             />
           </svg>
           <span className="font-display text-lg font-bold tracking-tight text-slate-900 dark:text-slate-100 whitespace-nowrap shrink-0">
-            NayaGram
+            PayaGram
           </span>
         </div>
 
@@ -373,7 +380,7 @@ export function App() {
             className="inline-flex items-center gap-1.5 hover:text-sky-600 dark:hover:text-sky-400 transition-colors whitespace-nowrap shrink-0"
           >
             <ShieldCheck className="w-4 h-4" />
-            NayaGram Guard
+            PayaGram Guard
           </button>
           <button
             type="button"
@@ -411,10 +418,11 @@ export function App() {
         <div className="flex items-center gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setVoiceStudioOpen(true)}
-            className="px-3.5 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700 transition-colors whitespace-nowrap shrink-0"
+            onClick={() => setDownloadOpen(true)}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700 transition-colors whitespace-nowrap shrink-0"
           >
-            Open Voice Studio
+            <Download className="w-3.5 h-3.5" />
+            Download PayaGram
           </button>
         </div>
       </header>
@@ -433,6 +441,7 @@ export function App() {
             onCreateChat={handleCreateChat}
             onOpenGuard={() => setGuardOpen(true)}
             onOpenSettings={() => setSettingsOpen(true)}
+            onOpenDownload={() => setDownloadOpen(true)}
           />
         </div>
 
@@ -491,6 +500,21 @@ export function App() {
         onResetWorkspace={handleResetWorkspace}
         onClose={() => setSettingsOpen(false)}
       />
+
+      <DownloadModal
+        isOpen={downloadOpen}
+        isInstallable={isInstallable}
+        isInstalled={isInstalled}
+        isIOS={isIOS}
+        onInstallPWA={install}
+        onClose={() => setDownloadOpen(false)}
+      />
+
+      {!isOnline && (
+        <div className="fixed bottom-4 left-4 z-50 px-3 py-1.5 rounded-lg bg-amber-600 text-white text-xs font-medium shadow-lg">
+          Offline Mode — Cached PayaGram data active
+        </div>
+      )}
     </div>
   );
 }
