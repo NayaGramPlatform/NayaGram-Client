@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💎 NayaGram Messenger for Android
+ # 💎 NayaGram Messenger for Android
 ### Official Open-Source Client Repository (`NayaGram-Client`)
 
 <img src="https://i.postimg.cc/Ssc2vBFJ/Naya-Gram-Platform-Open-Source.png" width="720" alt="NayaGram Platform Open Source" />
