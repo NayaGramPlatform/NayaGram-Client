@@ -4,6 +4,6 @@ public class ApplicationLoaderImpl extends ApplicationLoader {
 
     @Override
     protected String onGetApplicationId() {
-        return "org.nayagram.platform";
+        return "org.payagram.platform";
     }
 }

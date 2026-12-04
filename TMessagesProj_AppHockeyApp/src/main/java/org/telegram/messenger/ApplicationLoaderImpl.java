@@ -1,6 +1,6 @@
 package org.telegram.messenger;
 
-import org.nayagram.platform.regular.BuildConfig;
+import org.payagram.platform.regular.BuildConfig;
 
 public class ApplicationLoaderImpl extends ApplicationLoader {
     @Override

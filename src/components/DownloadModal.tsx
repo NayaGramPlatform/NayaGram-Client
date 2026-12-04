@@ -265,7 +265,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                     PayaGram Android (org.payagram.platform)
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    v4.26.91 PG · Android 7.0+ (SDK 24+) · Repository: rabbinfo/PayaGramAndroid
+                    v4.26.93 PG · Android 7.0+ (SDK 24+) · Repository: rabbinfo/PayaGramAndroid
                   </p>
                 </div>
 
