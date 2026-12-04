@@ -27,7 +27,6 @@ interface DownloadModalProps {
 }
 
 type PlatformTab = 'android' | 'desktop' | 'ios' | 'web' | 'actions';
-type ActionsRepo = 'rabbinfo/PayaGramAndroid-' | 'NayaGramPlatform/NayaGram-Client';
 
 interface WorkflowArtifact {
   id: number;
@@ -47,13 +46,10 @@ interface WorkflowRun {
   artifacts?: WorkflowArtifact[];
 }
 
-const PAYAGRAM_REPO_URL = 'https://github.com/rabbinfo/PayaGramAndroid-';
-const UPSTREAM_APK_URL =
-  'https://github.com/NayaGramPlatform/NayaGram-Client/releases/download/v4.26.91-NG/NayaGram-Release.apk';
-const UPSTREAM_AAB_URL =
-  'https://github.com/NayaGramPlatform/NayaGram-Client/releases/download/v4.26.91-NG/NayaGram-Release.aab';
-const UPSTREAM_RELEASE_URL =
-  'https://github.com/NayaGramPlatform/NayaGram-Client/releases/tag/v4.26.91-NG';
+const PAYAGRAM_REPO = 'rabbinfo/PayaGramAndroid';
+const PAYAGRAM_REPO_URL = `https://github.com/${PAYAGRAM_REPO}`;
+const PAYAGRAM_RELEASES_URL = `${PAYAGRAM_REPO_URL}/releases`;
+const PAYAGRAM_ACTIONS_URL = `${PAYAGRAM_REPO_URL}/actions`;
 
 export const DownloadModal: React.FC<DownloadModalProps> = ({
   isOpen,
@@ -73,8 +69,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
   const [copiedUrl, setCopiedUrl] = useState(false);
   const [copiedCli, setCopiedCli] = useState(false);
 
-  // Live GitHub Actions state
-  const [selectedRepo, setSelectedRepo] = useState<ActionsRepo>('rabbinfo/PayaGramAndroid-');
+  // Live GitHub Actions state for rabbinfo/PayaGramAndroid
   const [runs, setRuns] = useState<WorkflowRun[]>([]);
   const [runsLoading, setRunsLoading] = useState(false);
   const [runsError, setRunsError] = useState<string | null>(null);
@@ -89,7 +84,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
       setRunsError(null);
       try {
         const res = await fetch(
-          `https://api.github.com/repos/${selectedRepo}/actions/runs?per_page=4`
+          `https://api.github.com/repos/${PAYAGRAM_REPO}/actions/runs?per_page=4`
         );
         if (!res.ok) {
           throw new Error(`GitHub API returned status ${res.status}`);
@@ -101,7 +96,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
           list.map(async (run) => {
             try {
               const artRes = await fetch(
-                `https://api.github.com/repos/${selectedRepo}/actions/runs/${run.id}/artifacts`
+                `https://api.github.com/repos/${PAYAGRAM_REPO}/actions/runs/${run.id}/artifacts`
               );
               if (!artRes.ok) return run;
               const artData = (await artRes.json()) as { artifacts?: WorkflowArtifact[] };
@@ -132,12 +127,12 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
     return () => {
       cancelled = true;
     };
-  }, [isOpen, tab, selectedRepo, refreshTick]);
+  }, [isOpen, tab, refreshTick]);
 
   if (!isOpen) return null;
 
   const appUrl = typeof window !== 'undefined' ? window.location.origin : '';
-  const ghCliCmd = `gh run download -R ${selectedRepo}`;
+  const ghCliCmd = `gh run download -R ${PAYAGRAM_REPO}`;
 
   const handleCopyUrl = async () => {
     if (!appUrl) return;
@@ -270,8 +265,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                     PayaGram Android (org.payagram.platform)
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    v4.26.91 · Android 7.0+ (SDK 24+) · Source: rabbinfo/PayaGramAndroid- · Upstream
-                    base by NayaGram Platform
+                    v4.26.91 PG · Android 7.0+ (SDK 24+) · Repository: rabbinfo/PayaGramAndroid
                   </p>
                 </div>
 
@@ -282,26 +276,27 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700 whitespace-nowrap shrink-0"
                   >
                     <GitBranch className="w-4 h-4" />
-                    Get APK from GitHub Actions
+                    Get PayaGram APK from Actions
                   </button>
 
                   <a
-                    href={UPSTREAM_APK_URL}
+                    href={PAYAGRAM_RELEASES_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
                   >
                     <Download className="w-3.5 h-3.5" />
-                    Base APK (NayaGram v4.26.91-NG)
+                    PayaGram Releases (APK &amp; AAB)
+                    <ExternalLink className="w-3.5 h-3.5" />
                   </a>
 
                   <a
-                    href={UPSTREAM_AAB_URL}
+                    href={PAYAGRAM_REPO_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
                   >
-                    Base AAB (120.7 MB)
+                    GitHub Source
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -463,12 +458,12 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
                 <a
-                  href={UPSTREAM_RELEASE_URL}
+                  href={PAYAGRAM_RELEASES_URL}
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800"
                 >
-                  Upstream Releases (NayaGram v4.26.91-NG)
+                  PayaGram Releases
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
               </div>
@@ -481,10 +476,10 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               <div className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/40 space-y-3">
                 <div className="flex items-center justify-between gap-2">
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
-                    How to Build &amp; Download from GitHub Actions
+                    How to Build &amp; Download PayaGram from GitHub Actions
                   </h3>
                   <a
-                    href={`https://github.com/${selectedRepo}/actions`}
+                    href={PAYAGRAM_ACTIONS_URL}
                     target="_blank"
                     rel="noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-medium text-sky-600 dark:text-sky-400 hover:underline whitespace-nowrap shrink-0"
@@ -495,13 +490,14 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                 </div>
                 <ol className="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 list-decimal list-inside leading-relaxed">
                   <li>
-                    Open your repository&apos;s <strong>Actions</strong> tab on GitHub. (If this is a
-                    new fork, click <strong>I understand my workflows, go ahead and enable them</strong>.)
+                    Open your <span className="font-mono-tabular">{PAYAGRAM_REPO}</span>{' '}
+                    <strong>Actions</strong> tab on GitHub and enable workflows if prompted.
                   </li>
                   <li>
-                    Select <strong>Build PayaGram Web &amp; PWA</strong> (for Web/Desktop bundle{' '}
+                    Select <strong>Build PayaGram Web &amp; PWA</strong> (for{' '}
                     <span className="font-mono-tabular">PayaGram-Web-PWA</span>) or{' '}
-                    <strong>Build NayaGram AAB &amp; APK</strong> (for Android APK/AAB), then click{' '}
+                    <strong>Build PayaGram AAB &amp; APK</strong> (for{' '}
+                    <span className="font-mono-tabular">PayaGram-Release-APK</span>), then click{' '}
                     <strong>Run workflow</strong>.
                   </li>
                   <li>
@@ -509,11 +505,10 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                     open that workflow run, and scroll down to <strong>Artifacts</strong>.
                   </li>
                   <li>
-                    Click the artifact name (e.g.{' '}
-                    <span className="font-mono-tabular">PayaGram-Web-PWA</span> or{' '}
-                    <span className="font-mono-tabular">NayaGram-Release-APK</span>) while signed
-                    into GitHub to download the <span className="font-mono-tabular">.zip</span>{' '}
-                    archive, then extract and install.
+                    Click <span className="font-mono-tabular">PayaGram-Release-APK</span> or{' '}
+                    <span className="font-mono-tabular">PayaGram-Web-PWA</span> while signed into
+                    GitHub to download the <span className="font-mono-tabular">.zip</span> archive,
+                    then extract and install.
                   </li>
                 </ol>
               </div>
@@ -521,29 +516,11 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
               {/* Live GitHub Actions Runs & Artifacts */}
               <div className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-1 p-1 rounded-lg bg-slate-100 dark:bg-slate-800">
-                    <button
-                      type="button"
-                      onClick={() => setSelectedRepo('rabbinfo/PayaGramAndroid-')}
-                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                        selectedRepo === 'rabbinfo/PayaGramAndroid-'
-                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
-                          : 'text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
-                      rabbinfo/PayaGramAndroid-
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedRepo('NayaGramPlatform/NayaGram-Client')}
-                      className={`px-2.5 py-1 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 ${
-                        selectedRepo === 'NayaGramPlatform/NayaGram-Client'
-                          ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
-                          : 'text-slate-600 dark:text-slate-300'
-                      }`}
-                    >
-                      NayaGramPlatform/NayaGram-Client
-                    </button>
+                  <div className="flex items-center gap-2 min-w-0">
+                    <GitBranch className="w-4 h-4 text-sky-600 dark:text-sky-400 shrink-0" />
+                    <span className="text-xs font-semibold text-slate-900 dark:text-slate-100 font-mono-tabular truncate">
+                      {PAYAGRAM_REPO}
+                    </span>
                   </div>
 
                   <button
@@ -559,7 +536,7 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
 
                 {runsLoading ? (
                   <div className="py-6 text-center text-xs text-slate-500 dark:text-slate-400">
-                    Fetching live GitHub Actions runs for {selectedRepo}…
+                    Fetching live GitHub Actions runs for {PAYAGRAM_REPO}…
                   </div>
                 ) : runsError ? (
                   <div className="p-3 rounded-lg bg-rose-50 dark:bg-rose-950/30 border border-rose-200 dark:border-rose-900/60 flex items-start gap-2 text-xs text-rose-700 dark:text-rose-300">
@@ -569,14 +546,14 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                 ) : runs.length === 0 ? (
                   <div className="p-4 rounded-lg bg-slate-50 dark:bg-slate-800/40 text-center space-y-2">
                     <p className="text-xs font-medium text-slate-700 dark:text-slate-200">
-                      No workflow runs yet on {selectedRepo}
+                      No workflow runs yet on {PAYAGRAM_REPO}
                     </p>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
                       Enable GitHub Actions on the repository and click Run workflow to generate
-                      downloadable APK, AAB, and Web PWA artifacts.
+                      downloadable PayaGram APK, AAB, and Web PWA artifacts.
                     </p>
                     <a
-                      href={`https://github.com/${selectedRepo}/actions`}
+                      href={PAYAGRAM_ACTIONS_URL}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700"

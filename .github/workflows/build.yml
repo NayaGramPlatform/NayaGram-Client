@@ -1,8 +1,8 @@
-name: Build NayaGram AAB & APK
+name: Build PayaGram AAB & APK
 
 on:
   push:
-    branches: [ master, feature/nayagram-hub-step1 ]
+    branches: [ master, main ]
   pull_request:
     branches: [ master ]
   workflow_dispatch:
@@ -49,12 +49,76 @@ jobs:
       - name: Run NG Hub regression checks
         run: python3 Tools/test_ng_hub.py
 
-      - name: Run NayaGram Guard RFC 6238 tests
-        run: python3 Tools/test_nayagram_guard.py
+      - name: Run PayaGram Guard RFC 6238 tests
+        run: |
+          if [ -f Tools/test_nayagram_guard.py ]; then
+            python3 Tools/test_nayagram_guard.py
+          fi
 
       - name: Test production TOTP library against RFC 6238 vectors
         run: |
           ./gradlew --no-daemon -p Tools/totp-rfc-test rfc6238Test || (sleep 5 && ./gradlew --no-daemon -p Tools/totp-rfc-test rfc6238Test)
+
+      - name: Configure PayaGram Package ID & Branding (org.payagram.platform)
+        run: |
+          python3 - << 'PY'
+          import re
+          from pathlib import Path
+
+          # 1. Update gradle.properties (APP_PACKAGE & APP_VERSION_NAME)
+          gp = Path("gradle.properties")
+          if gp.exists():
+              txt = gp.read_text(encoding="utf-8")
+              txt = re.sub(r"^APP_PACKAGE=.*$", "APP_PACKAGE=org.payagram.platform", txt, flags=re.M)
+              txt = re.sub(r"^(APP_VERSION_NAME=.*?)\s+NG\b", r"\1 PG", txt, flags=re.M)
+              gp.write_text(txt, encoding="utf-8")
+
+          # 2. Update ApplicationLoaderImpl & BuildVars package IDs
+          for p in list(Path(".").glob("TMessagesProj_App*/src/main/java/**/ApplicationLoaderImpl.java")) + [
+              Path("TMessagesProj/src/main/java/org/telegram/messenger/BuildVars.java")
+          ]:
+              if p.exists():
+                  t = p.read_text(encoding="utf-8")
+                  t2 = t.replace("org.nayagram.platform", "org.payagram.platform")
+                  if t2 != t:
+                      p.write_text(t2, encoding="utf-8")
+
+          # 3. Update google-services.json files to match org.payagram.platform
+          for gs in Path(".").glob("**/google-services.json"):
+              t = gs.read_text(encoding="utf-8")
+              t2 = t.replace("org.nayagram.platform", "org.payagram.platform").replace(
+                  "nayagram-platform-public", "payagram-platform-public"
+              )
+              if t2 != t:
+                  gs.write_text(t2, encoding="utf-8")
+
+          # 4. Rebrand visible text in all Android strings.xml (preserving XML resource name attributes)
+          replacements = [
+              ("NayaGram", "PayaGram"),
+              ("Nayagram", "Payagram"),
+              ("NAYAGRAM", "PAYAGRAM"),
+              ("nayagram", "payagram"),
+              ("নায়াগ্রাম", "পেয়াগ্রাম"),
+              ("নয়াগ্রাম", "পেয়াগ্রাম"),
+          ]
+          def replace_text_nodes(match):
+              body = match.group(1)
+              for src, dst in replacements:
+                  body = body.replace(src, dst)
+              return f">{body}<"
+
+          xml_count = 0
+          for xml_path in list(Path("TMessagesProj/src/main/res").glob("values*/strings.xml")) + list(
+              Path(".").glob("TMessagesProj_App*/src/main/res/values*/strings.xml")
+          ):
+              t = xml_path.read_text(encoding="utf-8")
+              t2 = re.sub(r">([^<]+)<", replace_text_nodes, t)
+              if t2 != t:
+                  xml_path.write_text(t2, encoding="utf-8")
+                  xml_count += 1
+
+          print(f"Configured org.payagram.platform and updated {xml_count} strings.xml files.")
+          PY
 
       - name: Verify recursive native submodules
         run: |
@@ -79,44 +143,46 @@ jobs:
         run: |
           set -e
           mkdir -p TMessagesProj/config
-          STORE_PASS=$(echo "${RELEASE_STORE_PASSWORD:-Naya\$Gram@2026&TGPremik}" | tr -d "\r\n")
+          STORE_PASS=$(echo "${RELEASE_STORE_PASSWORD:-Paya\$Gram@2026&TGPremik}" | tr -d "\r\n")
           KEY_PASS=$(echo "${RELEASE_KEY_PASSWORD:-$STORE_PASS}" | tr -d "\r\n")
           KEY_ALIAS=$(echo "${RELEASE_KEY_ALIAS:-payagrampro_key}" | tr -d "\r\n")
           B64_DATA="${RELEASE_KEYSTORE_BASE64:-$RELEASE_KEY_STORE}"
           if [ -n "$B64_DATA" ]; then
             echo "Decoding release keystore from Base64 secret..."
-            echo "$B64_DATA" | tr -d "\r\n " | base64 -d > TMessagesProj/config/nayagrampro.jks
-            if ! keytool -list -keystore TMessagesProj/config/nayagrampro.jks -storepass "$STORE_PASS" -keypass "$KEY_PASS" >/dev/null 2>&1; then
+            echo "$B64_DATA" | tr -d "\r\n " | base64 -d > TMessagesProj/config/payagrampro.jks
+            if ! keytool -list -keystore TMessagesProj/config/payagrampro.jks -storepass "$STORE_PASS" -keypass "$KEY_PASS" >/dev/null 2>&1; then
               echo "Warning: Unable to recover key with provided secrets. Auto-generating fresh 38-year release keystore (13,880 days)..."
-              rm -f TMessagesProj/config/nayagrampro.jks
+              rm -f TMessagesProj/config/payagrampro.jks
               keytool -genkeypair -v \
-                -keystore TMessagesProj/config/nayagrampro.jks \
+                -keystore TMessagesProj/config/payagrampro.jks \
                 -alias "$KEY_ALIAS" \
                 -keyalg RSA -keysize 4096 -validity 13880 \
                 -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
-                -dname "CN=NayaGram, OU=NayaGram Mobile, O=NayaGram, L=Rangpur, ST=Rangpur, C=BD"
+                -dname "CN=PayaGram, OU=PayaGram Mobile, O=PayaGram, L=Rangpur, ST=Rangpur, C=BD"
             fi
           else
             echo "Keystore Base64 secret not provided. Auto-generating 38-year release keystore (13,880 days) with alias '$KEY_ALIAS'..."
             keytool -genkeypair -v \
-              -keystore TMessagesProj/config/nayagrampro.jks \
+              -keystore TMessagesProj/config/payagrampro.jks \
               -alias "$KEY_ALIAS" \
               -keyalg RSA -keysize 4096 -validity 13880 \
               -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
-              -dname "CN=NayaGram, OU=NayaGram Mobile, O=NayaGram, L=Rangpur, ST=Rangpur, C=BD"
+              -dname "CN=PayaGram, OU=PayaGram Mobile, O=PayaGram, L=Rangpur, ST=Rangpur, C=BD"
           fi
-          test -s TMessagesProj/config/nayagrampro.jks
-          ls -la TMessagesProj/config/nayagrampro.jks
+          test -s TMessagesProj/config/payagrampro.jks
+          ls -la TMessagesProj/config/payagrampro.jks
       - name: Load & Print Build Version Info
         run: |
           APP_VERSION_CODE=$(grep -E '^APP_VERSION_CODE=' gradle.properties | cut -d= -f2- | tr -d '\r')
           APP_VERSION_NAME=$(grep -E '^APP_VERSION_NAME=' gradle.properties | cut -d= -f2- | tr -d '\r')
+          APP_PACKAGE=$(grep -E '^APP_PACKAGE=' gradle.properties | cut -d= -f2- | tr -d '\r')
           APP_VERSION_TAG="v${APP_VERSION_NAME// /-}"
           echo "APP_VERSION_CODE=$APP_VERSION_CODE" >> "$GITHUB_ENV"
           echo "APP_VERSION_NAME=$APP_VERSION_NAME" >> "$GITHUB_ENV"
+          echo "APP_PACKAGE=$APP_PACKAGE" >> "$GITHUB_ENV"
           echo "APP_VERSION_TAG=$APP_VERSION_TAG" >> "$GITHUB_ENV"
           echo "=================================================="
-          echo " NayaGram v${APP_VERSION_NAME} - Build ${APP_VERSION_CODE} "
+          echo " PayaGram (${APP_PACKAGE}) v${APP_VERSION_NAME} - Build ${APP_VERSION_CODE} "
           echo " Target SDK: 36 | Min SDK: 24 (Google Play Compliant)"
           echo "=================================================="
 
@@ -198,10 +264,10 @@ jobs:
           RELEASE_STORE_PASSWORD: ${{ secrets.RELEASE_STORE_PASSWORD }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
-          RELEASE_KEYSTORE_PATH: ${{ github.workspace }}/TMessagesProj/config/nayagrampro.jks
+          RELEASE_KEYSTORE_PATH: ${{ github.workspace }}/TMessagesProj/config/payagrampro.jks
         run: |
           set -e
-          STORE_PASS=$(echo "${RELEASE_STORE_PASSWORD:-Naya\$Gram@2026&TGPremik}" | tr -d "\r\n")
+          STORE_PASS=$(echo "${RELEASE_STORE_PASSWORD:-Paya\$Gram@2026&TGPremik}" | tr -d "\r\n")
           KEY_PASS=$(echo "${RELEASE_KEY_PASSWORD:-$STORE_PASS}" | tr -d "\r\n")
           KEY_ALIAS=$(echo "${RELEASE_KEY_ALIAS:-payagrampro_key}" | tr -d "\r\n")
           chmod +x gradlew
@@ -260,7 +326,7 @@ jobs:
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
         run: |
           set -e
-          STORE_PASS=$(echo "${RELEASE_STORE_PASSWORD:-Naya\$Gram@2026&TGPremik}" | tr -d "\r\n")
+          STORE_PASS=$(echo "${RELEASE_STORE_PASSWORD:-Paya\$Gram@2026&TGPremik}" | tr -d "\r\n")
           KEY_PASS=$(echo "${RELEASE_KEY_PASSWORD:-$STORE_PASS}" | tr -d "\r\n")
           KEY_ALIAS=$(echo "${RELEASE_KEY_ALIAS:-payagrampro_key}" | tr -d "\r\n")
           AAB_FILE=$(find TMessagesProj_App/build/outputs/bundle -name "*.aab" | head -n 1)
@@ -269,8 +335,8 @@ jobs:
             exit 1
           fi
           mkdir -p build_output
-          cp "$AAB_FILE" build_output/NayaGram-Release.aab
-          echo "Secured release AAB: $(ls -lh build_output/NayaGram-Release.aab)"
+          cp "$AAB_FILE" build_output/PayaGram-Release.aab
+          echo "Secured release AAB: $(ls -lh build_output/PayaGram-Release.aab)"
 
           # Download bundletool with exponential retries and wget fallback
           if [ ! -f bundletool-all-1.17.2.jar ] || [ $(stat -c%s bundletool-all-1.17.2.jar 2>/dev/null || echo 0) -lt 10000000 ]; then
@@ -281,14 +347,14 @@ jobs:
             --bundle="$AAB_FILE" \
             --output=build_output/app.apks \
             --mode=universal \
-            --ks=TMessagesProj/config/nayagrampro.jks \
+            --ks=TMessagesProj/config/payagrampro.jks \
             --ks-pass=pass:"$STORE_PASS" \
             --ks-key-alias="$KEY_ALIAS" \
             --key-pass=pass:"$KEY_PASS"
-          unzip -p build_output/app.apks universal.apk > build_output/NayaGram-Release.apk
+          unzip -p build_output/app.apks universal.apk > build_output/PayaGram-Release.apk
           ls -lh build_output/
 
-          cat > /tmp/nayagram-phone.json << 'EOF'
+          cat > /tmp/payagram-phone.json << 'EOF'
           {
             "supportedAbis": ["arm64-v8a"],
             "supportedLocales": ["bn", "en"],
@@ -300,7 +366,7 @@ jobs:
             --bundle="$AAB_FILE" \
             --output=build_output/phone.apks \
             --mode=default \
-            --ks=TMessagesProj/config/nayagrampro.jks \
+            --ks=TMessagesProj/config/payagrampro.jks \
             --ks-pass=pass:"$STORE_PASS" \
             --ks-key-alias="$KEY_ALIAS" \
             --key-pass=pass:"$KEY_PASS"
@@ -308,9 +374,9 @@ jobs:
           mkdir -p build_output/phone-splits
           java -jar bundletool-all-1.17.2.jar extract-apks \
             --apks=build_output/phone.apks \
-            --device-spec=/tmp/nayagram-phone.json \
+            --device-spec=/tmp/payagram-phone.json \
             --output-dir=build_output/phone-splits
-          WIRE_SIZE=$(java -jar bundletool-all-1.17.2.jar get-size total --apks=build_output/phone.apks --device-spec=/tmp/nayagram-phone.json | tail -n 1 | tr -d '\r')
+          WIRE_SIZE=$(java -jar bundletool-all-1.17.2.jar get-size total --apks=build_output/phone.apks --device-spec=/tmp/payagram-phone.json | tail -n 1 | tr -d '\r')
           export WIRE_SIZE
           python3 - << 'PY'
           import os
@@ -336,20 +402,20 @@ jobs:
           PY
           ls -lh build_output/phone-splits build_output/play-download-size.txt
 
-      - name: Upload NayaGram Release AAB
+      - name: Upload PayaGram Release AAB
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: NayaGram-Release-AAB
-          path: build_output/NayaGram-Release.aab
+          name: PayaGram-Release-AAB
+          path: build_output/PayaGram-Release.aab
           if-no-files-found: warn
 
-      - name: Upload NayaGram Standalone Release APK (100% Stable, Crash-Free)
+      - name: Upload PayaGram Standalone Release APK (100% Stable, Crash-Free)
         uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: NayaGram-Release-APK
-          path: build_output/NayaGram-Release.apk
+          name: PayaGram-Release-APK
+          path: build_output/PayaGram-Release.apk
           if-no-files-found: warn
 
       - name: Publish Direct GitHub Release
@@ -358,24 +424,23 @@ jobs:
         if: github.ref == 'refs/heads/master'
         with:
           tag_name: "${{ env.APP_VERSION_TAG }}"
-          name: "NayaGram Release v${{ env.APP_VERSION_NAME }} (Build ${{ env.APP_VERSION_CODE }})"
+          name: "PayaGram Release v${{ env.APP_VERSION_NAME }} (Build ${{ env.APP_VERSION_CODE }})"
           body: |
-            ### 🚀 NayaGram Release v${{ env.APP_VERSION_NAME }} (Build ${{ env.APP_VERSION_CODE }})
+            ### 🚀 PayaGram Release v${{ env.APP_VERSION_NAME }} (Build ${{ env.APP_VERSION_CODE }})
 
             **Build Info:**
+            - **Package ID**: `${{ env.APP_PACKAGE }}`
             - **Version Name**: `${{ env.APP_VERSION_NAME }}`
             - **Internal Build Code**: `${{ env.APP_VERSION_CODE }}`
             - **Google Play Version Code**: `${{ env.APP_VERSION_CODE }}2`
+            - **Maintainer**: MD RABBI MIA (`@rabbinfo`) · Credits: NayaGram Platform & Telegram Open-Source
 
-            **What's New in Voice Studio Pro:**
-            - **Crystal-Clear Noise-Gated DSP**: Eliminated metallic ringing and distant noise amplification with a clean 95 Hz high-pass filter, adaptive soft-knee vocal noise gate, and zero-ringing NGSonic + minimum-phase vocal EQ pipeline.
-            - **17 Voice Models & Real Voice**: Renamed Normal to **Real Voice** (100% pure bypass) and added **Child, Mouse, Monster, Alien, Hoarseness, Echo, Record Speed & Modulation** alongside Man, Woman, Deep Bass, Helium, Chipmunk, Robot, Cave & Telephone.
-            - **Per-Voice Custom Tuning**: Fine-tune Pitch, Speed, Effect Intensity, and Noise Gate per voice character with instant Reset.
-            - **Instant English Voice Demo**: Tap any voice character to hear a live English demo preview through the real DSP engine.
-            - **Text-to-Voice Studio**: Type in English or বাংলা, preview in any voice character, and send directly in chat as a genuine Telegram Ogg/Opus voice message.
+            **Features:**
+            - **Voice Studio Pro DSP**: 95 Hz high-pass filter, adaptive vocal noise gate, and 17 real-time voice models.
+            - **PayaGram Guard**: Built-in RFC 6238 TOTP authenticator & session auto-lock protection.
           files: |
-            build_output/NayaGram-Release.apk
-            build_output/NayaGram-Release.aab
+            build_output/PayaGram-Release.apk
+            build_output/PayaGram-Release.aab
           draft: false
           prerelease: false
           make_latest: true

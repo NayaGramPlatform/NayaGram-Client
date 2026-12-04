@@ -207,7 +207,7 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </span>{' '}
                 (@rabbinfo) ·{' '}
                 <a
-                  href="https://github.com/rabbinfo/PayaGramAndroid-"
+                  href="https://github.com/rabbinfo/PayaGramAndroid"
                   target="_blank"
                   rel="noreferrer"
                   className="inline-flex items-center gap-0.5 text-sky-600 dark:text-sky-400 hover:underline"

@@ -89,7 +89,7 @@ export const INITIAL_CHATS: ChatConversation[] = [
         id: 'm-pg-3',
         senderName: 'PayaGram Official',
         isOutgoing: false,
-        text: 'Credits: Special thanks to NayaGram Platform (@NayaGramPro · Rangpur & Dhaka) and open-source Telegram MTProto powering PayaGram (rabbinfo/PayaGramAndroid-).',
+        text: 'Credits: Special thanks to NayaGram Platform (@NayaGramPro · Rangpur & Dhaka) and open-source Telegram MTProto powering PayaGram (rabbinfo/PayaGramAndroid).',
         timestamp: '10:18',
         dateGroup: 'Today',
       },

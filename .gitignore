@@ -24,3 +24,5 @@ signing.properties
 release-keystore.properties
 keystore.properties
 secrets.properties
+node_modules/
+dist/
