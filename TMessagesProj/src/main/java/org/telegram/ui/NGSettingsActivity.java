@@ -357,7 +357,7 @@ public class NGSettingsActivity extends BaseFragment {
                         NotificationCenter.getGlobalInstance().postNotificationName(NotificationCenter.needSetDayNightTheme);
                     } catch (Throwable ignored) {}
                     if (listAdapter != null) listAdapter.notifyDataSetChanged();
-                    String modeName = nextMode == NayaConfig.THEME_MODE_LIGHT ? "Light Slate" : (nextMode == NayaConfig.THEME_MODE_NEON_AURORA ? "Naya Neon Aurora (Cyan-Purple)" : "Dark Slate Blue");
+                    String modeName = nextMode == NayaConfig.THEME_MODE_LIGHT ? "Light Slate" : (nextMode == NayaConfig.THEME_MODE_NEON_AURORA ? "Paya Neon Aurora (Cyan-Purple)" : "Dark Slate Blue");
                     BulletinFactory.of(NGSettingsActivity.this).createSimpleBulletin(R.raw.done, "Theme: " + modeName).show();
                 } else if (position == rowAntiDelete) {
                     cfg.setPreventMessageDeletionEnabled(checked);
@@ -594,8 +594,8 @@ public class NGSettingsActivity extends BaseFragment {
             title = "Screen Share Phone Privacy";
             body = "Blur and mask your phone number during screen sharing.";
         } else if (position == rowThemeMode) {
-            title = "Naya Theme Mode";
-            body = "Switch between Dark Slate, Light Slate, and Naya Neon Aurora themes.";
+            title = "PayaGram Theme Mode";
+            body = "Switch between Dark Slate, Light Slate, and Paya Neon Aurora themes.";
         } else if (position == rowAntiDelete) {
             title = "Anti-Delete Messages";
             body = "Keep deleted incoming messages in chats with a stylish cyan-blue tag indicator. Messages remain preserved even if the sender deletes them for everyone.";
@@ -902,8 +902,8 @@ public class NGSettingsActivity extends BaseFragment {
                     c.setFeature(R.drawable.ic_naya_eye_off, 0xFF6366F1, "Screen Share Phone Privacy", "Blur & mask personal phone number with blue-purple background and eye toggle", cfg.isHidePhoneNumberEnabled(), true);
                 } else if (position == rowThemeMode) {
                     int mode = cfg.getAppThemeMode();
-                    String modeName = mode == NayaConfig.THEME_MODE_LIGHT ? "Light Slate" : (mode == NayaConfig.THEME_MODE_NEON_AURORA ? "Naya Neon Aurora (Cyan-Purple)" : "Dark Slate Blue");
-                    c.setActionFeature(R.drawable.msg_theme, 0xFF8B5CF6, "Naya Theme Mode", modeName, true);
+                    String modeName = mode == NayaConfig.THEME_MODE_LIGHT ? "Light Slate" : (mode == NayaConfig.THEME_MODE_NEON_AURORA ? "Paya Neon Aurora (Cyan-Purple)" : "Dark Slate Blue");
+                    c.setActionFeature(R.drawable.msg_theme, 0xFF8B5CF6, "PayaGram Theme Mode", modeName, true);
                 } else if (position == rowSmartAutoReply) {
                     org.telegram.messenger.AutoReplyManager arm = org.telegram.messenger.AutoReplyManager.getInstance();
                     boolean active = arm.isAutoReplyEnabled();

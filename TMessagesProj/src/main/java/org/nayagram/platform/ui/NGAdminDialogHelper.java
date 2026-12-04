@@ -44,7 +44,7 @@ public class NGAdminDialogHelper {
         titleCol.setOrientation(LinearLayout.VERTICAL);
 
         TextView title = new TextView(context);
-        title.setText("NG Admin & Leadership");
+        title.setText("PayaGram Admin & Leadership");
         title.setTextSize(17);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         title.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));

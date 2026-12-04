@@ -145,6 +145,21 @@ jobs:
               ("nayagram", "payagram"),
               ("নায়াগ্রাম", "পেয়াগ্রাম"),
               ("নয়াগ্রাম", "পেয়াগ্রাম"),
+              ("NG App Icon", "PayaGram App Icon"),
+              ("এনজি অ্যাপ আইকন", "পেয়াগ্রাম অ্যাপ আইকন"),
+              ("NG Authenticator", "PayaGram Guard"),
+              ("NG Protection", "PayaGram Protection"),
+              ("NG Passkey", "PayaGram Passkey"),
+              ("NG Cyan", "PG Cyan"),
+              ("NG Blue", "PG Blue"),
+              ("NG Purple", "PG Purple"),
+              ("NG Neon", "PG Neon"),
+              ("NG Crystal", "PG Crystal"),
+              ("এনজি সায়ান", "পিজি সায়ান"),
+              ("এনজি ব্লু", "পিজি ব্লু"),
+              ("এনজি পার্পল", "পিজি পার্পল"),
+              ("এনজি নিয়ন", "পিজি নিয়ন"),
+              ("এনজি ক্রিস্টাল", "পিজি ক্রিস্টাল"),
           ]
           def replace_text_nodes(match):
               body = match.group(1)
@@ -196,21 +211,21 @@ jobs:
             echo "Decoding release keystore from Base64 secret..."
             echo "$B64_DATA" | tr -d "\r\n " | base64 -d > TMessagesProj/config/payagrampro.jks
             if ! keytool -list -keystore TMessagesProj/config/payagrampro.jks -storepass "$STORE_PASS" -keypass "$KEY_PASS" >/dev/null 2>&1; then
-              echo "Warning: Unable to recover key with provided secrets. Auto-generating fresh 38-year release keystore (13,880 days)..."
+              echo "Warning: Unable to recover key with provided secrets. Auto-generating fresh 38-year release keystore (RSA 2048)..."
               rm -f TMessagesProj/config/payagrampro.jks
               keytool -genkeypair -v \
                 -keystore TMessagesProj/config/payagrampro.jks \
                 -alias "$KEY_ALIAS" \
-                -keyalg RSA -keysize 4096 -validity 13880 \
+                -keyalg RSA -keysize 2048 -validity 13880 \
                 -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
                 -dname "CN=PayaGram, OU=PayaGram Mobile, O=PayaGram, L=Rangpur, ST=Rangpur, C=BD"
             fi
           else
-            echo "Keystore Base64 secret not provided. Auto-generating 38-year release keystore (13,880 days) with alias '$KEY_ALIAS'..."
+            echo "Keystore Base64 secret not provided. Auto-generating 38-year release keystore (RSA 2048) with alias '$KEY_ALIAS'..."
             keytool -genkeypair -v \
               -keystore TMessagesProj/config/payagrampro.jks \
               -alias "$KEY_ALIAS" \
-              -keyalg RSA -keysize 4096 -validity 13880 \
+              -keyalg RSA -keysize 2048 -validity 13880 \
               -storepass "$STORE_PASS" -keypass "$KEY_PASS" \
               -dname "CN=PayaGram, OU=PayaGram Mobile, O=PayaGram, L=Rangpur, ST=Rangpur, C=BD"
           fi
@@ -411,7 +426,58 @@ jobs:
             --ks-pass=pass:"$STORE_PASS" \
             --ks-key-alias="$KEY_ALIAS" \
             --key-pass=pass:"$KEY_PASS"
-          unzip -p build_output/app.apks universal.apk > build_output/PayaGram-Release.apk
+          unzip -p build_output/app.apks universal.apk > build_output/universal-raw.apk
+
+          # Also assemble a lighter arm64-v8a standalone APK for modern 64-bit phones
+          ./gradlew :TMessagesProj_App:assembleAfatRelease \
+            -PtargetAbis=arm64-v8a \
+            -PRELEASE_STORE_PASSWORD="$STORE_PASS" \
+            -PRELEASE_KEY_PASSWORD="$KEY_PASS" \
+            -PRELEASE_KEY_ALIAS="$KEY_ALIAS" \
+            -PRELEASE_KEYSTORE_PATH="${{ github.workspace }}/TMessagesProj/config/payagrampro.jks" \
+            -Dorg.gradle.jvmargs="${GRADLE_JVM_ARGS}" \
+            --max-workers="${GRADLE_WORKERS}" \
+            --no-build-cache --stacktrace
+          ARM64_APK=$(find TMessagesProj_App/build/outputs/apk -name "*.apk" | head -n 1)
+          test -n "$ARM64_APK"
+
+          # Align & sign both APKs with v1+v2+v3 schemes via apksigner for 100% OEM installer compatibility
+          BUILD_TOOLS=$(ls -d "${ANDROID_HOME:-$ANDROID_SDK_ROOT}"/build-tools/* | sort -V | tail -n 1)
+          echo "Using Android Build-Tools: $BUILD_TOOLS"
+
+          "$BUILD_TOOLS/zipalign" -P 16 -p -f 4 build_output/universal-raw.apk build_output/universal-aligned.apk || \
+            "$BUILD_TOOLS/zipalign" -p -f 4 build_output/universal-raw.apk build_output/universal-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks TMessagesProj/config/payagrampro.jks \
+            --ks-pass pass:"$STORE_PASS" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --key-pass pass:"$KEY_PASS" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out build_output/PayaGram-Release.apk \
+            build_output/universal-aligned.apk
+
+          "$BUILD_TOOLS/zipalign" -P 16 -p -f 4 "$ARM64_APK" build_output/arm64-aligned.apk || \
+            "$BUILD_TOOLS/zipalign" -p -f 4 "$ARM64_APK" build_output/arm64-aligned.apk
+          "$BUILD_TOOLS/apksigner" sign \
+            --ks TMessagesProj/config/payagrampro.jks \
+            --ks-pass pass:"$STORE_PASS" \
+            --ks-key-alias "$KEY_ALIAS" \
+            --key-pass pass:"$KEY_PASS" \
+            --v1-signing-enabled true \
+            --v2-signing-enabled true \
+            --v3-signing-enabled true \
+            --out build_output/PayaGram-arm64-Release.apk \
+            build_output/arm64-aligned.apk
+
+          rm -f build_output/universal-raw.apk build_output/universal-aligned.apk build_output/arm64-aligned.apk
+
+          echo "Verifying APK signatures & package manifest..."
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs build_output/PayaGram-Release.apk
+          "$BUILD_TOOLS/apksigner" verify --verbose --print-certs build_output/PayaGram-arm64-Release.apk
+          "$BUILD_TOOLS/aapt2" dump badging build_output/PayaGram-Release.apk | head -n 5
+          "$BUILD_TOOLS/aapt2" dump badging build_output/PayaGram-arm64-Release.apk | head -n 5
           ls -lh build_output/
 
           cat > /tmp/payagram-phone.json << 'EOF'
@@ -470,12 +536,20 @@ jobs:
           path: build_output/PayaGram-Release.aab
           if-no-files-found: warn
 
-      - name: Upload PayaGram Standalone Release APK (100% Stable, Crash-Free)
+      - name: Upload PayaGram Standalone Release APK (Universal)
         uses: actions/upload-artifact@v4
         if: success()
         with:
           name: PayaGram-Release-APK
           path: build_output/PayaGram-Release.apk
+          if-no-files-found: warn
+
+      - name: Upload PayaGram Lightweight arm64 APK
+        uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: PayaGram-arm64-Release-APK
+          path: build_output/PayaGram-arm64-Release.apk
           if-no-files-found: warn
 
       - name: Publish Direct GitHub Release
@@ -488,19 +562,20 @@ jobs:
           body: |
             ### 🚀 PayaGram Release v${{ env.APP_VERSION_NAME }} (Build ${{ env.APP_VERSION_CODE }})
 
+            **Direct Android Downloads (Tap `.apk` directly, do not extract `.apk` as ZIP):**
+            - **PayaGram-arm64-Release.apk** (Recommended for modern 64-bit Android phones, lighter download)
+            - **PayaGram-Release.apk** (Universal 32-bit + 64-bit APK)
+            - **PayaGram-Release.aab** (Google Play App Bundle)
+
             **Build Info:**
             - **Package ID**: `${{ env.APP_PACKAGE }}`
             - **Version Name**: `${{ env.APP_VERSION_NAME }}`
             - **Internal Build Code**: `${{ env.APP_VERSION_CODE }}`
-            - **Google Play Version Code**: `${{ env.APP_VERSION_CODE }}2`
+            - **Signing**: Verified v1 + v2 + v3 APK Signature Schemes
             - **Maintainer**: MD RABBI MIA (`@rabbinfo`) · Credits: NayaGram Platform & Telegram Open-Source
-
-            **What's New in This Release:**
-            - **Telegram 13.4.3 Core & MTProto Layer 236**: Merged upstream Telegram 13.4.1–13.4.3 including Newsfeed, new Gallery Engine, Rust MTProto Engine, Dictation/Live Captions, VoiceLive, and Wallet Staking.
-            - **Android 15+ (SDK 36) Boot FGS Compliance**: Resolved Google Play restricted foreground service warning on `BOOT_COMPLETED`.
-            - **Voice Studio Pro & PayaGram Guard**: 17 real-time voice models with noise-gated DSP and built-in RFC 6238 TOTP authenticator.
           files: |
             build_output/PayaGram-Release.apk
+            build_output/PayaGram-arm64-Release.apk
             build_output/PayaGram-Release.aab
           draft: false
           prerelease: false
@@ -514,10 +589,12 @@ jobs:
           REL_URL="https://github.com/${{ github.repository }}/releases/tag/${{ env.APP_VERSION_TAG }}"
           AAB_URL="https://github.com/${{ github.repository }}/releases/download/${{ env.APP_VERSION_TAG }}/PayaGram-Release.aab"
           APK_URL="https://github.com/${{ github.repository }}/releases/download/${{ env.APP_VERSION_TAG }}/PayaGram-Release.apk"
+          ARM64_URL="https://github.com/${{ github.repository }}/releases/download/${{ env.APP_VERSION_TAG }}/PayaGram-arm64-Release.apk"
           {
             echo ""
             echo "### Direct Release Downloads"
             echo "- **GitHub Release Page:** ${REL_URL}"
+            echo "- **arm64 APK (Recommended):** [PayaGram-arm64-Release.apk](${ARM64_URL})"
+            echo "- **Universal APK:** [PayaGram-Release.apk](${APK_URL})"
             echo "- **Play Store AAB:** [PayaGram-Release.aab](${AAB_URL})"
-            echo "- **Standalone APK:** [PayaGram-Release.apk](${APK_URL})"
           } >> "$GITHUB_STEP_SUMMARY"

@@ -59,7 +59,7 @@ export const INITIAL_CHATS: ChatConversation[] = [
         id: 'm-pg-1',
         senderName: 'PayaGram Official',
         isOutgoing: false,
-        text: 'Welcome to PayaGram Messenger (org.payagram.platform · v4.26.93 PG), maintained by MD RABBI MIA (@rabbinfo) with credits to NayaGram Platform (NayaGramPlatform/NayaGram-Client) on GNU GPL v2+.',
+        text: 'Welcome to PayaGram Messenger (org.payagram.platform · v4.26.94 PG), maintained by MD RABBI MIA (@rabbinfo) with credits to NayaGram Platform (NayaGramPlatform/NayaGram-Client) on GNU GPL v2+.',
         timestamp: '09:15',
         dateGroup: 'Today',
         reactions: [

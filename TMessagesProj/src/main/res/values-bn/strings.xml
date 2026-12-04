@@ -277,13 +277,13 @@
     <string name="LogInWithBotToken">বট টোকেন দিয়ে লগইন</string>
     <string name="BotTokenDialogTitle">বট টোকেন দিয়ে লগইন</string>
     <string name="BotTokenDialogDescription">@BotFather থেকে প্রাপ্ত বট টোকেনটি লিখুন।</string>
-<string name="SettingsLanguage">ভাষা</string><string name="SettingsLanguageInfo">PayaGram-এর ভাষা পরিবর্তন করুন</string>    <string name="AppIcon">এনজি অ্যাপ আইকন</string>
-    <string name="AppIconDefault">এনজি সায়ান (NG Cyan)</string>
-    <string name="AppIconVintage">এনজি ব্লু (NG Blue)</string>
-    <string name="AppIconAqua">এনজি পার্পল (NG Purple)</string>
-    <string name="AppIconPremium">এনজি সায়ান (NG Cyan)</string>
-    <string name="AppIconTurbo">এনজি নিয়ন (NG Neon)</string>
-    <string name="AppIconNox">এনজি ক্রিস্টাল (NG Crystal)</string>
+<string name="SettingsLanguage">ভাষা</string><string name="SettingsLanguageInfo">PayaGram-এর ভাষা পরিবর্তন করুন</string>    <string name="AppIcon">পেয়াগ্রাম অ্যাপ আইকন</string>
+    <string name="AppIconDefault">পিজি সায়ান (PG Cyan)</string>
+    <string name="AppIconVintage">পিজি ব্লু (PG Blue)</string>
+    <string name="AppIconAqua">পিজি পার্পল (PG Purple)</string>
+    <string name="AppIconPremium">পিজি সায়ান (PG Cyan)</string>
+    <string name="AppIconTurbo">পিজি নিয়ন (PG Neon)</string>
+    <string name="AppIconNox">পিজি ক্রিস্টাল (PG Crystal)</string>
     <string name="AppIconChangedTo">অ্যাপ আইকন পরিবর্তন করে %1 করা হয়েছে</string>
     <string name="ChannelJoin">সাপোর্ট</string>
     <string name="ChannelJoinNoCaps">সাপোর্ট</string>
@@ -298,11 +298,11 @@
     <string name="GroupJoinRequestSent">সাপোর্ট রিকোয়েস্ট পাঠানো হয়েছে</string>
     <string name="GroupJoinRequestSentNoCaps">সাপোর্ট রিকোয়েস্ট পাঠানো হয়েছে</string>
     <string name="SupportedChannelGroup">সাপোর্টেড</string>
-    <string name="NayaGramGuardTitle">NG Authenticator</string>
-    <string name="NGProtectionTitle">NG Protection</string>
+    <string name="NayaGramGuardTitle">PayaGram Guard</string>
+    <string name="NGProtectionTitle">PayaGram Protection</string>
     <string name="NGProtectionTagline">Your Security, Our Priority</string>
     <string name="SendWhenOnline">অনলাইন হলে পাঠান</string>
     <string name="SendWhenOnlineUserOnline">ব্যবহারকারী বর্তমানে অনলাইন আছেন।</string>
     <string name="SendWhenOnlinePrivacyRestricted">গোপনীয়তা সেটিংসের কারণে ব্যবহারকারীর অনলাইন স্ট্যাটাস লুকানো রয়েছে।</string>
-    <string name="NGAuthenticatorCreatedDate">NG Authenticator • Created October 18, 2026</string>
+    <string name="NGAuthenticatorCreatedDate">PayaGram Guard • Created October 18, 2026</string>
 </resources>

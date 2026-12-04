@@ -49,6 +49,8 @@ interface WorkflowRun {
 const PAYAGRAM_REPO = 'rabbinfo/PayaGramAndroid';
 const PAYAGRAM_REPO_URL = `https://github.com/${PAYAGRAM_REPO}`;
 const PAYAGRAM_RELEASES_URL = `${PAYAGRAM_REPO_URL}/releases`;
+const PAYAGRAM_LATEST_APK_URL = `${PAYAGRAM_REPO_URL}/releases/latest/download/PayaGram-Release.apk`;
+const PAYAGRAM_LATEST_ARM64_APK_URL = `${PAYAGRAM_REPO_URL}/releases/latest/download/PayaGram-arm64-Release.apk`;
 const PAYAGRAM_ACTIONS_URL = `${PAYAGRAM_REPO_URL}/actions`;
 
 export const DownloadModal: React.FC<DownloadModalProps> = ({
@@ -265,19 +267,30 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                     PayaGram Android (org.payagram.platform)
                   </h3>
                   <p className="text-xs text-slate-500 dark:text-slate-400">
-                    v4.26.93 PG · Android 7.0+ (SDK 24+) · Repository: rabbinfo/PayaGramAndroid
+                    v4.26.94 PG · Android 7.0+ (SDK 24+) · Signed v1+v2+v3 APK · Repository: rabbinfo/PayaGramAndroid
                   </p>
                 </div>
 
                 <div className="flex flex-wrap items-center gap-2.5">
-                  <button
-                    type="button"
-                    onClick={() => setTab('actions')}
+                  <a
+                    href={PAYAGRAM_LATEST_ARM64_APK_URL}
+                    target="_blank"
+                    rel="noreferrer"
                     className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-sky-600 text-white text-xs font-medium hover:bg-sky-700 whitespace-nowrap shrink-0"
                   >
-                    <GitBranch className="w-4 h-4" />
-                    Get PayaGram APK from Actions
-                  </button>
+                    <Download className="w-4 h-4" />
+                    Direct APK (64-bit arm64 · Fast)
+                  </a>
+
+                  <a
+                    href={PAYAGRAM_LATEST_APK_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
+                  >
+                    <Download className="w-3.5 h-3.5" />
+                    Universal APK (32+64 bit)
+                  </a>
 
                   <a
                     href={PAYAGRAM_RELEASES_URL}
@@ -285,21 +298,27 @@ export const DownloadModal: React.FC<DownloadModalProps> = ({
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
                   >
-                    <Download className="w-3.5 h-3.5" />
-                    PayaGram Releases (APK &amp; AAB)
+                    All Releases (APK &amp; AAB)
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
 
-                  <a
-                    href={PAYAGRAM_REPO_URL}
-                    target="_blank"
-                    rel="noreferrer"
+                  <button
+                    type="button"
+                    onClick={() => setTab('actions')}
                     className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 whitespace-nowrap shrink-0"
                   >
-                    GitHub Source
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                    <GitBranch className="w-3.5 h-3.5" />
+                    Actions Builds
+                  </button>
                 </div>
+
+                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                  Tip: Tap the direct <span className="font-mono-tabular">.apk</span> file to install
+                  after download completes (do not extract the <span className="font-mono-tabular">.apk</span>{' '}
+                  file inside ZArchiver/File Manager). If using Actions Artifacts, extract the{' '}
+                  <span className="font-mono-tabular">.zip</span> once first, then install the{' '}
+                  <span className="font-mono-tabular">.apk</span>.
+                </p>
               </div>
 
               <div className="p-4 rounded-lg border border-slate-200 dark:border-slate-800 space-y-2.5">

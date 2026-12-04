@@ -74,7 +74,7 @@ public class PasskeysActivity extends BaseFragment {
     public View createView(Context context) {
         setHasOwnBackground(true);
         simpleActionBar.setBackButtonImage(R.drawable.ic_ab_back);
-        simpleActionBar.setTitle("NG Passkey & Biometrics");
+        simpleActionBar.setTitle("PayaGram Passkey & Biometrics");
         simpleActionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {

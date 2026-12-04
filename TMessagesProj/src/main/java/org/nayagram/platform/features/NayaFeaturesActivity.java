@@ -240,7 +240,7 @@ public class NayaFeaturesActivity extends BaseFragment {
         card.setLayoutParams(cardParams);
 
         TextView title = new TextView(context);
-        title.setText("NG Hub");
+        title.setText("PayaGram Hub");
         title.setTextColor(dark ? 0xFF38BDF8 : 0xFF075985);
         title.setTextSize(16);
         title.setTypeface(android.graphics.Typeface.DEFAULT, android.graphics.Typeface.BOLD);

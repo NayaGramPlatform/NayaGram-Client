@@ -725,7 +725,7 @@ public class GroupCallPip implements NotificationCenter.NotificationCenterDelega
             return;
         }
         if (!org.nayagram.platform.NayaConfig.allowFloatingOverlay(context)) {
-            android.util.Log.e("PayaGramCall", "NG bubble disabled until SYSTEM_ALERT_WINDOW is granted");
+            android.util.Log.e("PayaGramCall", "PayaGram bubble disabled until SYSTEM_ALERT_WINDOW is granted");
             try {
                 Toast.makeText(context.getApplicationContext(), "Display over other apps is off. Call stays in the app.", Toast.LENGTH_SHORT).show();
             } catch (Throwable ignored) {

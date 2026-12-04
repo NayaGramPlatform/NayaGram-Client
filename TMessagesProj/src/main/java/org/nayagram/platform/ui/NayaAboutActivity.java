@@ -599,7 +599,7 @@ public class NayaAboutActivity extends BaseFragment {
         } catch (Exception e) {
             FileLog.e(e);
         }
-        return "4.26.84 NG";
+        return "4.26.94 PG";
     }
 
     private void openSuperAdmin() {

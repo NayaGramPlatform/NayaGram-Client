@@ -14,7 +14,7 @@
 | **Application ID (Android)** | `org.payagram.platform` |
 | **Web / PWA Package** | `payagram-web` (`PayaGram Messenger`) |
 | **Repository** | [**rabbinfo/PayaGramAndroid**](https://github.com/rabbinfo/PayaGramAndroid) |
-| **Current Version** | `v4.26.93 PG` (**Build `4115`**) |
+| **Current Version** | `v4.26.94 PG` (**Build `4116`**) |
 | **License** | [**GNU General Public License v2.0 or later**](LICENSE) |
 
 ---

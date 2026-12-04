@@ -1,6 +1,6 @@
 # PayaGram Android & Web — Developer & Contributor Build Guide
 
-Complete instructions for building **PayaGram Android** (`org.payagram.platform`, **v4.26.93 PG / Build 4115**) and **PayaGram Web PWA** from [**rabbinfo/PayaGramAndroid**](https://github.com/rabbinfo/PayaGramAndroid).
+Complete instructions for building **PayaGram Android** (`org.payagram.platform`, **v4.26.94 PG / Build 4116**) and **PayaGram Web PWA** from [**rabbinfo/PayaGramAndroid**](https://github.com/rabbinfo/PayaGramAndroid).
 
 Maintained by **MD RABBI MIA (`@rabbinfo`)** · Credits to **NayaGram Platform** (`NayaGramPlatform/NayaGram-Client`) and **Telegram Open-Source**.
 
