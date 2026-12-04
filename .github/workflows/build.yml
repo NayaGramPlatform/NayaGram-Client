@@ -399,6 +399,10 @@ jobs:
             wget -q -t 5 -w 3 -O bundletool-all-1.17.2.jar \
               https://github.com/google/bundletool/releases/download/1.17.2/bundletool-all-1.17.2.jar || true
           fi
+          if [ ! -s bundletool-all-1.17.2.jar ]; then
+            echo "::error::Failed to download bundletool-all-1.17.2.jar"
+            exit 1
+          fi
           java -jar bundletool-all-1.17.2.jar build-apks \
             --bundle="$AAB_FILE" \
             --output=build_output/app.apks \
@@ -460,7 +464,7 @@ jobs:
 
       - name: Upload PayaGram Release AAB
         uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: PayaGram-Release-AAB
           path: build_output/PayaGram-Release.aab
@@ -468,7 +472,7 @@ jobs:
 
       - name: Upload PayaGram Standalone Release APK (100% Stable, Crash-Free)
         uses: actions/upload-artifact@v4
-        if: always()
+        if: success()
         with:
           name: PayaGram-Release-APK
           path: build_output/PayaGram-Release.apk
