@@ -288,8 +288,10 @@ public class ApplicationLoader extends Application {
         BillingController.getInstance().startConnection();
         // HTML widgets: the isolated engine's process up front, after the app's own start, so that a widget's first
         // frame does not wait for it.
-        AndroidUtilities.runOnUIThread(() -> Utilities.globalQueue.postRunnable(
-                () -> org.telegram.utils.twidget.WidgetSandboxSession.prewarmEngine(applicationContext)), 3000);
+        AndroidUtilities.runOnUIThread(() -> Utilities.globalQueue.postRunnable(() -> {
+            org.telegram.utils.twidget.WidgetSandboxSession.prewarmEngine(applicationContext);
+            org.telegram.ui.Dictation.DictationLid.ensureOnStartup(applicationContext);
+        }), 3000);
     }
 
     public ApplicationLoader() {
@@ -417,16 +419,7 @@ public class ApplicationLoader extends Application {
         if (enabled) {
             try {
                 Intent serviceIntent = new Intent(applicationContext, NotificationsService.class);
-                if (autoReplyEnabled) {
-                    serviceIntent.putExtra(NotificationsService.EXTRA_START_FOREGROUND, true);
-                    if (Build.VERSION.SDK_INT >= 26) {
-                        applicationContext.startForegroundService(serviceIntent);
-                    } else {
-                        applicationContext.startService(serviceIntent);
-                    }
-                } else {
-                    applicationContext.startService(serviceIntent);
-                }
+                applicationContext.startService(serviceIntent);
             } catch (Throwable ignore) {
                 if (autoReplyEnabled) {
                     try {

@@ -3463,7 +3463,7 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 					}
 					broadcastUnknownParticipants(taskPtr, unknown);
 				});
-			}, conference != null, type == CAPTURE_DEVICE_SCREEN ? CallAudioDevice.MODE_LEGACY : CallAudioDevice.getMode(currentAccount), GroupCallEngine.isReference(currentAccount),
+			}, conference != null, groupCall != null && groupCall.call != null && groupCall.call.rtmp_stream ? CallAudioDevice.getMediaMode() : CallAudioDevice.getMode(currentAccount), GroupCallEngine.isReference(currentAccount),
 				type == CAPTURE_DEVICE_SCREEN ? OpusDred.GroupSettings.NONE : OpusDred.forGroupCall(currentAccount));
 			tgVoip[type].setOnStateUpdatedListener((state, inTransition) -> updateConnectionState(type, state, inTransition));
 			if (type == CAPTURE_DEVICE_CAMERA) {
@@ -5296,7 +5296,6 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 
 		if (Build.VERSION.SDK_INT >= 21) {
 			CallAudioDevice.setPlayoutUsage(hasRtmpStream() ? AudioAttributes.USAGE_MEDIA : AudioAttributes.USAGE_VOICE_COMMUNICATION);
-			CallAudioDevice.setPlayoutStreamType(hasRtmpStream() ? AudioManager.USE_DEFAULT_STREAM_TYPE : AudioManager.STREAM_VOICE_CALL);
 		}
 
 		needPlayEndSound = true;
@@ -5802,7 +5801,10 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 	private boolean startForegroundSafe(int id, Notification notification) {
 		foregroundId = id;
 		foregroundNotification = notification;
-		if (notification == null) {
+		if (notification == null || currentState == STATE_ENDED) {
+			return false;
+		}
+		if (privateCall == null && groupCall == null && callIShouldHavePutIntoIntent == null) {
 			return false;
 		}
 		if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
@@ -5821,6 +5823,9 @@ public class VoIPService extends Service implements SensorEventListener, AudioMa
 			return true;
 		} catch (Throwable t) {
 			android.util.Log.e("NayaGramCall", "startForegroundSafe typed", t);
+			if (Build.VERSION.SDK_INT >= 31 && t instanceof android.app.ForegroundServiceStartNotAllowedException) {
+				return false;
+			}
 		}
 		// MEDIA_PLAYBACK is the least restricted type; keeps the call service alive if the richer type is refused.
 		try {

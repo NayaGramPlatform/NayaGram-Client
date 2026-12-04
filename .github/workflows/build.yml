@@ -1,10 +1,6 @@
 name: Build PayaGram AAB & APK
 
 on:
-  push:
-    branches: [ master, main ]
-  pull_request:
-    branches: [ master ]
   workflow_dispatch:
 
 permissions:
@@ -20,9 +16,26 @@ jobs:
       TELEGRAM_API_HASH: ${{ secrets.TELEGRAM_API_HASH || 'b18441a1ed607e10a39fb2141292de76' }}
 
     steps:
-      - name: Free Disk Space
+      - name: Free Disk Space & Tune Runner Memory
         run: |
-          sudo rm -rf /usr/share/dotnet || true
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/share/swift || true
+          TOTAL_RAM_MB=$(free -m | awk '/^Mem:/ {print $2}')
+          CPU_CORES=$(nproc)
+          echo "Runner specs: ${CPU_CORES} vCPU, ${TOTAL_RAM_MB} MB RAM"
+          if [ "$TOTAL_RAM_MB" -lt 12000 ]; then
+            echo "Private 7GB runner detected: enabling 8GB swap and safe 4GB Gradle heap"
+            sudo swapoff -a || true
+            sudo fallocate -l 8G /swapfile
+            sudo chmod 600 /swapfile
+            sudo mkswap /swapfile
+            sudo swapon /swapfile
+            echo "GRADLE_JVM_ARGS=-Xmx4096M -XX:MaxMetaspaceSize=768m -XX:+UseG1GC" >> "$GITHUB_ENV"
+            echo "GRADLE_WORKERS=2" >> "$GITHUB_ENV"
+          else
+            echo "GRADLE_JVM_ARGS=-Xmx6144M -XX:MaxMetaspaceSize=1024m -XX:+UseG1GC" >> "$GITHUB_ENV"
+            echo "GRADLE_WORKERS=4" >> "$GITHUB_ENV"
+          fi
+          free -h
           df -h
 
       - name: Checkout Code with Submodules
@@ -45,6 +58,31 @@ jobs:
 
       - name: Make Gradle Wrapper Executable
         run: chmod +x gradlew
+
+      - name: Restore Native C++ ccache (Free 10GB Actions Cache)
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/ccache
+          key: ccache-ndk27-${{ runner.os }}-${{ hashFiles('TMessagesProj/jni/CMakeLists.txt', 'TMessagesProj/jni/voip/CMakeLists.txt', 'TMessagesProj/build.gradle') }}-${{ github.run_id }}
+          restore-keys: |
+            ccache-ndk27-${{ runner.os }}-${{ hashFiles('TMessagesProj/jni/CMakeLists.txt', 'TMessagesProj/jni/voip/CMakeLists.txt', 'TMessagesProj/build.gradle') }}-
+            ccache-ndk27-${{ runner.os }}-
+
+      - name: Install & Configure ccache
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ccache
+          mkdir -p "${{ runner.temp }}/ccache"
+          CCACHE_DIR="${{ runner.temp }}/ccache" ccache -M 1500M
+          CCACHE_DIR="${{ runner.temp }}/ccache" ccache -z
+          echo "USE_CCACHE=1" >> "$GITHUB_ENV"
+          echo "CCACHE_DIR=${{ runner.temp }}/ccache" >> "$GITHUB_ENV"
+          echo "CCACHE_MAXSIZE=1500M" >> "$GITHUB_ENV"
+          echo "CCACHE_COMPRESS=true" >> "$GITHUB_ENV"
+          echo "CCACHE_COMPRESSLEVEL=6" >> "$GITHUB_ENV"
+          echo "CCACHE_BASEDIR=${{ github.workspace }}" >> "$GITHUB_ENV"
+          echo "CCACHE_NOHASHDIR=true" >> "$GITHUB_ENV"
+          echo "CCACHE_SLOPPINESS=pch_defines,time_macros,include_file_mtime,include_file_ctime" >> "$GITHUB_ENV"
 
       - name: Run NG Hub regression checks
         run: python3 Tools/test_ng_hub.py
@@ -186,11 +224,9 @@ jobs:
           echo " Target SDK: 36 | Min SDK: 24 (Google Play Compliant)"
           echo "=================================================="
 
-      - name: Clean Gradle and native build outputs
+      - name: Prepare Clean Build Directories (Fast)
         run: |
-          chmod +x gradlew
-          ./gradlew --stop || true
-          ./gradlew clean --no-build-cache --stacktrace
+          rm -rf TMessagesProj/.cxx TMessagesProj/build TMessagesProj_App/build
 
       - name: Optimize Drawables and Launcher Mipmaps for Small App Size
         run: |
@@ -252,12 +288,17 @@ jobs:
           ./gradlew :TMessagesProj:compileReleaseJavaWithJavac \
             :TMessagesProj_App:processBundleAfat_SDK23ReleaseMainManifest \
             :TMessagesProj_App:processBundleAfat_SDK23ReleaseResources \
+            -Dorg.gradle.jvmargs="${GRADLE_JVM_ARGS}" \
+            --max-workers="${GRADLE_WORKERS}" \
             --no-build-cache --stacktrace
 
-      - name: Assemble VoIP Native Libs (Fat Release, no cache)
+      - name: Assemble VoIP Native Libs (Fat Release, ccache accelerated)
         run: |
           ./gradlew :TMessagesProj:assembleAfatRelease \
-            --no-build-cache --rerun-tasks --stacktrace
+            -Dorg.gradle.jvmargs="${GRADLE_JVM_ARGS}" \
+            --max-workers="${GRADLE_WORKERS}" \
+            --no-build-cache --stacktrace
+          ccache -s || true
 
       - name: Build Release AAB
         env:
@@ -271,11 +312,14 @@ jobs:
           KEY_PASS=$(echo "${RELEASE_KEY_PASSWORD:-$STORE_PASS}" | tr -d "\r\n")
           KEY_ALIAS=$(echo "${RELEASE_KEY_ALIAS:-payagrampro_key}" | tr -d "\r\n")
           chmod +x gradlew
+          ./gradlew --stop || true
           ./gradlew :TMessagesProj_App:bundleBundleAfat_SDK23Release \
             -PRELEASE_STORE_PASSWORD="$STORE_PASS" \
             -PRELEASE_KEY_PASSWORD="$KEY_PASS" \
             -PRELEASE_KEY_ALIAS="$KEY_ALIAS" \
             -PRELEASE_KEYSTORE_PATH="$RELEASE_KEYSTORE_PATH" \
+            -Dorg.gradle.jvmargs="${GRADLE_JVM_ARGS}" \
+            --max-workers="${GRADLE_WORKERS}" \
             --no-build-cache --stacktrace
 
       - name: Verify freshly built native libraries in AAB (including 16 KB alignment)
@@ -402,20 +446,22 @@ jobs:
           PY
           ls -lh build_output/phone-splits build_output/play-download-size.txt
 
-      - name: Upload PayaGram Release AAB
+      - name: Upload NayaGram Release AAB (non-release branches only)
         uses: actions/upload-artifact@v4
-        if: always()
+        if: github.ref != 'refs/heads/MasterPro' && github.ref != 'refs/heads/master'
         with:
-          name: PayaGram-Release-AAB
-          path: build_output/PayaGram-Release.aab
+          name: NayaGram-Release-AAB
+          path: build_output/NayaGram-Release.aab
+          retention-days: 1
           if-no-files-found: warn
 
-      - name: Upload PayaGram Standalone Release APK (100% Stable, Crash-Free)
+      - name: Upload NayaGram Standalone Release APK (non-release branches only)
         uses: actions/upload-artifact@v4
-        if: always()
+        if: github.ref != 'refs/heads/MasterPro' && github.ref != 'refs/heads/master'
         with:
-          name: PayaGram-Release-APK
-          path: build_output/PayaGram-Release.apk
+          name: NayaGram-Release-APK
+          path: build_output/NayaGram-Release.apk
+          retention-days: 1
           if-no-files-found: warn
 
       - name: Publish Direct GitHub Release
@@ -435,9 +481,10 @@ jobs:
             - **Google Play Version Code**: `${{ env.APP_VERSION_CODE }}2`
             - **Maintainer**: MD RABBI MIA (`@rabbinfo`) · Credits: NayaGram Platform & Telegram Open-Source
 
-            **Features:**
-            - **Voice Studio Pro DSP**: 95 Hz high-pass filter, adaptive vocal noise gate, and 17 real-time voice models.
-            - **PayaGram Guard**: Built-in RFC 6238 TOTP authenticator & session auto-lock protection.
+            **What's New in This Release:**
+            - **Telegram 13.4.3 Core & MTProto Layer 236**: Merged upstream Telegram 13.4.1–13.4.3 including Pavel Durov's Newsfeed (`NewsActivity`), new Gallery Engine, Rust MTProto Engine (`tgrust`), Dictation/Live Captions, VoiceLive, Wallet Staking, and FFmpeg/BoringSSL security fixes.
+            - **Android 15+ (SDK 36) Boot FGS Compliance**: Resolved Google Play restricted foreground service warning on `BOOT_COMPLETED`.
+            - **Voice Studio Pro (17 Voice Models & Real Voice)**: Crystal-clear noise-gated DSP, per-voice custom tuning, instant English demo preview, and Text-to-Voice Studio.
           files: |
             build_output/PayaGram-Release.apk
             build_output/PayaGram-Release.aab
@@ -446,3 +493,19 @@ jobs:
           make_latest: true
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Print Direct Release Download Links
+        if: github.ref == 'refs/heads/MasterPro' || github.ref == 'refs/heads/master'
+        run: |
+          REL_URL="https://github.com/${{ github.repository }}/releases/tag/${{ env.APP_VERSION_TAG }}"
+          AAB_URL="https://github.com/${{ github.repository }}/releases/download/${{ env.APP_VERSION_TAG }}/NayaGram-Release.aab"
+          APK_URL="https://github.com/${{ github.repository }}/releases/download/${{ env.APP_VERSION_TAG }}/NayaGram-Release.apk"
+          {
+            echo ""
+            echo "### Direct Release Downloads (Unlimited Free Storage)"
+            echo "- **GitHub Release Page:** ${REL_URL}"
+            echo "- **Play Store AAB:** [NayaGram-Release.aab](${AAB_URL})"
+            echo "- **Standalone APK:** [NayaGram-Release.apk](${APK_URL})"
+            echo ""
+            echo "> Actions Artifacts are skipped on MasterPro to keep private Actions storage at 0 GB (500 MB free cap). Always download AAB & APK directly from GitHub Releases above."
+          } >> "$GITHUB_STEP_SUMMARY"
