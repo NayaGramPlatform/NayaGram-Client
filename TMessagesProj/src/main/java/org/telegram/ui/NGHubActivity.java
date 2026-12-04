@@ -483,7 +483,7 @@ public class NGHubActivity extends BaseFragment implements NotificationCenter.No
         ImageView logo = new ImageView(context);
         logo.setImageResource(R.drawable.nayagram_intro_logo);
         logo.setScaleType(ImageView.ScaleType.FIT_CENTER);
-        logo.setContentDescription("NayaGram logo");
+        logo.setContentDescription("PayaGram logo");
         hero.addView(logo, LayoutHelper.createLinear(84, 84, Gravity.CENTER_HORIZONTAL));
         TextView title = new TextView(context);
         title.setText("NG Hub");
@@ -789,7 +789,7 @@ public class NGHubActivity extends BaseFragment implements NotificationCenter.No
         botCard.addView(botTitle);
 
         TextView botSub = new TextView(context);
-        botSub.setText(isBn ? "বটফাদার এপিআই টোকেন দিয়ে ইনস্ট্যান্ট লগইন" : "Instant BotFather API token login into NayaGram");
+        botSub.setText(isBn ? "বটফাদার এপিআই টোকেন দিয়ে ইনস্ট্যান্ট লগইন" : "Instant BotFather API token login into PayaGram");
         botSub.setTextSize(12);
         botSub.setTextColor(dark ? 0xFF94A3B8 : 0xFF475569);
         botCard.addView(botSub, LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 2, 0, 0));

@@ -56,7 +56,7 @@ public final class NGChatMenuHelper {
                 .setColors(dark ? 0xFFFFFFFF : 0xFF0284C7, dark ? 0xFF38BDF8 : 0xFF0284C7);
         headerItem.lazilyAddSubItem(ITEM_CHAT_ID, R.drawable.settings_faq, "ID: " + dialogId)
                 .setColors(dark ? 0xFFFFFFFF : 0xFF7C3AED, dark ? 0xFFA78BFA : 0xFF7C3AED);
-        headerItem.lazilyAddSubItem(ITEM_NG_SETTINGS, R.drawable.settings_features, "NayaGram Settings")
+        headerItem.lazilyAddSubItem(ITEM_NG_SETTINGS, R.drawable.settings_features, "PayaGram Settings")
                 .setColors(dark ? 0xFFFFFFFF : 0xFF0284C7, dark ? 0xFF00D4FF : 0xFF0284C7);
     }
 
@@ -114,7 +114,7 @@ public final class NGChatMenuHelper {
         SharedPreferences sp = activity.getSharedPreferences(PREFS_CHAT + dialogId, Context.MODE_PRIVATE);
         boolean oneTime = sp.getBoolean("one_time_media", false);
         boolean autoAddText = sp.getBoolean("auto_add_text", false);
-        String customText = sp.getString("custom_appended_text", "https://t.me/NayaGramPro");
+        String customText = sp.getString("custom_appended_text", "https://t.me/PayaGramPro");
         BiometricChatLocker locker = BiometricChatLocker.getInstance(activity);
         boolean isLocked = locker.isChatProtected(dialogId);
 
@@ -129,7 +129,7 @@ public final class NGChatMenuHelper {
         ScrollView scroll = new ScrollView(activity);
         scroll.addView(list);
         AlertDialog.Builder b = new AlertDialog.Builder(activity);
-        b.setTitle("NayaGram In-Chat Settings");
+        b.setTitle("PayaGram In-Chat Settings");
         b.setView(scroll);
         b.setPositiveButton("Close", null);
         AlertDialog dialog = b.show();
@@ -149,7 +149,7 @@ public final class NGChatMenuHelper {
                     showEditTextSignatureDialog(activity, sp);
                 } else if (which == 3) {
                     if (!isLocked && !NayaConfig.getInstance().isBiometricChatLockerEnabled()) {
-                        Toast.makeText(activity, "Enable Biometric Chat Locker in NayaGram Settings first.", Toast.LENGTH_LONG).show();
+                        Toast.makeText(activity, "Enable Biometric Chat Locker in PayaGram Settings first.", Toast.LENGTH_LONG).show();
                         return;
                     }
                     if (isLocked) {
@@ -220,7 +220,7 @@ public final class NGChatMenuHelper {
         b.setTitle("Edit Auto-add text");
         final EditText input = new EditText(activity);
         input.setInputType(InputType.TYPE_CLASS_TEXT);
-        input.setText(sp.getString("custom_appended_text", "https://t.me/NayaGramPro"));
+        input.setText(sp.getString("custom_appended_text", "https://t.me/PayaGramPro"));
         b.setView(input);
         b.setPositiveButton("Save", (dialog, which) -> {
             String txt = input.getText().toString().trim();

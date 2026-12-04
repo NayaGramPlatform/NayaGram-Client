@@ -213,7 +213,7 @@ public class QrShareActivity extends BaseFragment {
             return;
         }
         final android.graphics.Bitmap bitmap = view.renderShareImage();
-        final Uri uri = bitmap != null ? AndroidUtilities.getBitmapShareUri(bitmap, "NayaGram_QR.jpg", android.graphics.Bitmap.CompressFormat.JPEG) : null;
+        final Uri uri = bitmap != null ? AndroidUtilities.getBitmapShareUri(bitmap, "PayaGram_QR.jpg", android.graphics.Bitmap.CompressFormat.JPEG) : null;
         final Intent intent = new Intent(Intent.ACTION_SEND);
         if (uri != null) {
             intent.setType("image/*");
@@ -269,7 +269,7 @@ public class QrShareActivity extends BaseFragment {
         }
         Utilities.globalQueue.postRunnable(() -> {
             // the external cache: MediaController.saveFile does not take files from the app's internal storage
-            final java.io.File file = new java.io.File(AndroidUtilities.getCacheDir(), "NayaGram_QR_" + System.currentTimeMillis() + ".png");
+            final java.io.File file = new java.io.File(AndroidUtilities.getCacheDir(), "PayaGram_QR_" + System.currentTimeMillis() + ".png");
             boolean written = false;
             try (java.io.FileOutputStream out = new java.io.FileOutputStream(file)) {
                 written = bitmap.compress(android.graphics.Bitmap.CompressFormat.PNG, 100, out);

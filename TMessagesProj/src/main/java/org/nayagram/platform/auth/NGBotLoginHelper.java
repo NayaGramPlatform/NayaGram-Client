@@ -291,7 +291,7 @@ public class NGBotLoginHelper {
             m1.out = false;
             m1.unread = false;
             m1.media = new TLRPC.TL_messageMediaEmpty();
-            m1.message = "Welcome to NayaGram (" + handle + ")! Open this chat to explore the Smart Composer, Floating Formatting Bar, Glowing AI button, Voice Changer Studio HD, Stickers, Themes, and NayaGram Hub.";
+            m1.message = "Welcome to PayaGram (" + handle + ")! Open this chat to explore the Smart Composer, Floating Formatting Bar, Glowing AI button, Voice Changer Studio HD, Stickers, Themes, and PayaGram Hub.";
 
             TLRPC.TL_message m2 = new TLRPC.TL_message();
             m2.id = 2;

@@ -12,7 +12,7 @@ import java.util.Locale;
  */
 public final class NayaGramLinkPreview {
 
-    public static final String BRAND = "NayaGram";
+    public static final String BRAND = "PayaGram";
 
     private NayaGramLinkPreview() {
     }
@@ -78,7 +78,7 @@ public final class NayaGramLinkPreview {
         }
         out = out.replace("Telegram Call", BRAND + " Call");
         out = out.replace("Telegram call", BRAND + " call");
-        out = out.replace("TELEGRAM CALL", "NAYAGRAM CALL");
+        out = out.replace("TELEGRAM CALL", "PAYAGRAM CALL");
         out = out.replace("on Telegram", "on " + BRAND);
         out = out.replace("On Telegram", "On " + BRAND);
         out = out.replace("in Telegram", "in " + BRAND);

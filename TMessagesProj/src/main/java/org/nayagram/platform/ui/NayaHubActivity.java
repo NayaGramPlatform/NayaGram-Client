@@ -47,7 +47,7 @@ public class NayaHubActivity extends BaseFragment {
 
         actionBar.setBackButtonImage(org.telegram.messenger.R.drawable.ic_ab_back);
         actionBar.setAllowOverlayTitle(true);
-        actionBar.setTitle(isBangla ? "NayaGram হাব" : "NayaGram Hub");
+        actionBar.setTitle(isBangla ? "PayaGram হাব" : "PayaGram Hub");
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
             public void onItemClick(int id) {
@@ -87,7 +87,7 @@ public class NayaHubActivity extends BaseFragment {
                 BulletinFactory.of(this).createSimpleBulletin(
                         org.telegram.messenger.R.raw.contact_check,
                         success
-                                ? (isBangla ? "NayaGram ক্লাউড সিঙ্ক সম্পন্ন হয়েছে" : "Synced with NayaGram Control Center")
+                                ? (isBangla ? "PayaGram ক্লাউড সিঙ্ক সম্পন্ন হয়েছে" : "Synced with PayaGram Control Center")
                                 : (isBangla ? "অফলাইন ক্যাশ দেখানো হচ্ছে" : "Showing offline cached configuration")
                 ).show();
             }
@@ -143,7 +143,7 @@ public class NayaHubActivity extends BaseFragment {
             String verText = cfg != null ? "v" + cfg.latestVersionName + " (Build " + currentBuild + ")" : "Build " + currentBuild;
             addStatusCard(
                     context,
-                    isBangla ? "NayaGram সম্পূর্ণ আপ-টু-ডেট" : "NayaGram is Up to Date",
+                    isBangla ? "PayaGram সম্পূর্ণ আপ-টু-ডেট" : "PayaGram is Up to Date",
                     isBangla
                             ? "বর্তমান সংস্করণ: " + verText + " · প্রাইভেসি-ফার্স্ট ক্লাউড সিঙ্ক সক্রিয়।"
                             : "Installed build: " + verText + " · Privacy-first cloud sync active.",
@@ -196,8 +196,8 @@ public class NayaHubActivity extends BaseFragment {
                         ? "সক্রিয় মডিউল: " + enabledCount + " / " + totalCount
                         : "Active Remote Modules: " + enabledCount + " / " + totalCount,
                 isBangla
-                        ? "NayaGram Control Center থেকে নিরাপদভাবে সিঙ্ক করা হয়েছে। আপনার কোনো ব্যক্তিগত চ্যাট বা নম্বর সংগ্রহ করা হয় না।"
-                        : "Synced securely from NayaGram Control Center. Zero personal chats or phone numbers are ever collected."
+                        ? "PayaGram Control Center থেকে নিরাপদভাবে সিঙ্ক করা হয়েছে। আপনার কোনো ব্যক্তিগত চ্যাট বা নম্বর সংগ্রহ করা হয় না।"
+                        : "Synced securely from PayaGram Control Center. Zero personal chats or phone numbers are ever collected."
         );
 
         // 4. Community Feedback & Feature Voting Portal Link
@@ -206,10 +206,10 @@ public class NayaHubActivity extends BaseFragment {
                 context,
                 isBangla ? "নতুন ফিচার প্রস্তাব বা বাগ রিপোর্ট" : "Feature Requests & Bug Reports",
                 isBangla
-                        ? "আপনার পছন্দের ফিচারের জন্য ভোট দিন অথবা NayaGram টিমকে সরাসরি জানান।"
-                        : "Vote on upcoming NayaGram Android features or submit feedback directly.",
+                        ? "আপনার পছন্দের ফিচারের জন্য ভোট দিন অথবা PayaGram টিমকে সরাসরি জানান।"
+                        : "Vote on upcoming PayaGram Android features or submit feedback directly.",
                 0xFF0284C7,
-                isBangla ? "NayaGram কন্ট্রোল পোর্টাল খুলুন" : "Open Community Portal",
+                isBangla ? "PayaGram কন্ট্রোল পোর্টাল খুলুন" : "Open Community Portal",
                 NayaRemoteConfigClient.CONTROL_CENTER_URL
         );
     }

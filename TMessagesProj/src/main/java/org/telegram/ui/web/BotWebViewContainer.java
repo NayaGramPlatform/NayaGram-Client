@@ -4095,7 +4095,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                                         request.setMimeType("image/*");
                                         request.setDescription(getString(R.string.WebDownloading));
                                         request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                                        String ngImgPath = "NayaGram/" + filename.replaceAll("^[/\\]+", "");
+                                        String ngImgPath = "PayaGram/" + filename.replaceAll("^[/\\]+", "");
                                         try {
                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, ngImgPath);
                                         } catch (Throwable ignored) {
@@ -5034,7 +5034,7 @@ public abstract class BotWebViewContainer extends FrameLayout implements Notific
                                         request.setDescription(getString(R.string.WebDownloading));
                                         request.setTitle(filename);
                                         request.setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED);
-                                        String ngFilePath = "NayaGram/" + (TextUtils.isEmpty(filename) ? "download" : filename.replaceAll("^[/\\]+", ""));
+                                        String ngFilePath = "PayaGram/" + (TextUtils.isEmpty(filename) ? "download" : filename.replaceAll("^[/\\]+", ""));
                                         try {
                                             request.setDestinationInExternalPublicDir(Environment.DIRECTORY_DOWNLOADS, ngFilePath);
                                         } catch (Throwable ignored) {
