@@ -3263,7 +3263,7 @@ public class DialogsActivity extends BaseFragment implements NotificationCenter.
         if (!onlySelect && searchString == null && folderId == 0 && communityId == 0
                 && initialDialogsType == DIALOGS_TYPE_DEFAULT) {
             ActionBarMenuItem ngHubItem = menu.addItem(9910, R.drawable.msg_channel);
-            ngHubItem.setContentDescription("NG Hub");
+            ngHubItem.setContentDescription("PayaGram Hub");
             org.telegram.ui.Components.RLottieImageView iconView = ngHubItem.getIconView();
             if (iconView != null) {
                 android.graphics.drawable.GradientDrawable circleBg = new android.graphics.drawable.GradientDrawable(

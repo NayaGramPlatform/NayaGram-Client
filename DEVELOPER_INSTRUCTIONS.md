@@ -1,13 +1,16 @@
-# 🚀 NayaGram Android — Developer & Contributor Build Guide
+# PayaGram Android & Web — Developer & Contributor Build Guide
 
-Complete instructions for building **NayaGram Android** (`org.nayagram.platform`, **v4.26.75 NG / Build 4097**) from [**NayaGramPlatform/NayaGram-Client**](https://github.com/NayaGramPlatform/NayaGram-Client).
+Complete instructions for building **PayaGram Android** (`org.payagram.platform`, **v4.26.94 PG / Build 4116**) and **PayaGram Web PWA** from [**rabbinfo/PayaGramAndroid**](https://github.com/rabbinfo/PayaGramAndroid).
+
+Maintained by **MD RABBI MIA (`@rabbinfo`)** · Credits to **NayaGram Platform** (`NayaGramPlatform/NayaGram-Client`) and **Telegram Open-Source**.
 
 ---
 
-## 🛠️ 1. System Requirements & Prerequisites
+## 1. System Requirements & Prerequisites
 
 * **Operating System:** Linux, macOS, or Windows (WSL2 recommended)
 * **JDK:** OpenJDK 17 or Temurin JDK 17 (`JAVA_HOME` configured to JDK 17)
+* **Node.js:** Node.js 22+ (for Web & PWA builds)
 * **Android Studio:** Android Studio 2025.1+
 * **Android SDK & Native Tooling:**
   - Android SDK Platform: `36`
@@ -17,13 +20,13 @@ Complete instructions for building **NayaGram Android** (`org.nayagram.platform`
 
 ---
 
-## 📥 2. Cloning the Repository (Submodules Required)
+## 2. Cloning the Repository (Submodules Required)
 
-NayaGram uses native C++ libraries (`boringssl`, `ffmpeg`, `libvpx`, `tgcalls`, `tdlib`, `media3`, etc.). Always clone with `--recursive`:
+PayaGram Android uses native C++ libraries (`boringssl`, `ffmpeg`, `libvpx`, `tgcalls`, `tdlib`, `media3`, etc.). Always clone with `--recursive`:
 
 ```bash
-git clone --recursive https://github.com/NayaGramPlatform/NayaGram-Client.git
-cd NayaGram-Client
+git clone --recursive https://github.com/rabbinfo/PayaGramAndroid.git
+cd PayaGramAndroid
 ```
 
 *(If you already cloned without submodules, initialize them via:)*
@@ -34,7 +37,7 @@ git submodule update --init --recursive
 
 ---
 
-## ⚙️ 3. Credentials & Local Environment Setup
+## 3. Credentials & Local Environment Setup
 
 For security, private API keys, Firebase configs, and signing keystores are never hardcoded into source code.
 
@@ -52,21 +55,21 @@ For security, private API keys, Firebase configs, and signing keystores are neve
    ```
 
 3. **Firebase & Maps Configuration:**
-   - Replace `google-services.json` in `TMessagesProj_App/` and sibling app modules with your own Firebase project file if you need FCM push notifications.
+   - Replace `google-services.json` in `TMessagesProj_App/` and sibling app modules with your own Firebase project file configured for `org.payagram.platform`.
    - Replace `com.google.android.maps.v2.API_KEY` inside `TMessagesProj/config/*/AndroidManifest*.xml` with your own Google Maps Android API key if map previews are needed.
 
 4. **Signing Keystore (for Release APK / AAB builds):**
    Supply your keystore via environment variables or `-P` flags:
    ```bash
-   export RELEASE_KEYSTORE_PATH=/path/to/your-release.jks
+   export RELEASE_KEYSTORE_PATH=/path/to/payagrampro.jks
    export RELEASE_STORE_PASSWORD=your_store_password
    export RELEASE_KEY_PASSWORD=your_key_password
-   export RELEASE_KEY_ALIAS=your_key_alias
+   export RELEASE_KEY_ALIAS=payagrampro_key
    ```
 
 ---
 
-## 🔨 4. Building via Command Line
+## 4. Building via Command Line
 
 * **Build Universal Release APK:**
   ```bash
@@ -76,12 +79,17 @@ For security, private API keys, Firebase configs, and signing keystores are neve
   ```bash
   ./gradlew :TMessagesProj_App:bundleBundleAfat_SDK23Release
   ```
+* **Build PayaGram Web & PWA:**
+  ```bash
+  npm install
+  npm run build
+  ```
 
 ---
 
-## 💻 5. Opening in Android Studio
+## 5. Opening in Android Studio
 
 1. Open **Android Studio** and select **Open** *(do **not** choose Import)*.
-2. Select the `NayaGram-Client` root folder and wait for Gradle Sync to finish.
-3. Ensure `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` are available in your environment or `local` Gradle properties *(never commit secrets to Git)*.
+2. Select the `PayaGramAndroid` root folder and wait for Gradle Sync to finish.
+3. Ensure `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` are available in your environment or `local.properties` *(never commit secrets to Git)*.
 4. In **Build Variants**, select `:TMessagesProj_App` → `afatDebug` or `afatRelease` and run.

@@ -85,7 +85,7 @@ public class NGSafetyActivity extends BaseFragment {
     @Override
     public View createView(Context context) {
         actionBar.setAllowOverlayTitle(true);
-        actionBar.setTitle("NG Authenticator");
+        actionBar.setTitle("PayaGram Guard");
         actionBar.setBackButtonImage(gateMode ? 0 : R.drawable.ic_ab_back);
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override public void onItemClick(int id) {
@@ -111,7 +111,7 @@ public class NGSafetyActivity extends BaseFragment {
                 pendingSecret = NGSafety.beginSetup(context);
                 showSetup(context, pendingSecret);
             } catch (Exception e) {
-                toast(context, "Secure storage is unavailable. NG Authenticator was not enabled.");
+                toast(context, "Secure storage is unavailable. PayaGram Guard was not enabled.");
                 finishFragment();
             }
         } else {
@@ -142,7 +142,7 @@ public class NGSafetyActivity extends BaseFragment {
     }
 
     private void buildSettings(Context context) {
-        addTitle(context, "NG Authenticator");
+        addTitle(context, "PayaGram Guard");
         addText(context, "An optional app-level authenticator layer. Telegram OTP and Telegram Two-Step Verification remain unchanged.");
         boolean dark = Theme.isCurrentThemeDark();
         LinearLayout card = new LinearLayout(context);
@@ -154,7 +154,7 @@ public class NGSafetyActivity extends BaseFragment {
         LinearLayout labels = new LinearLayout(context);
         labels.setOrientation(LinearLayout.VERTICAL);
         card.addView(labels, new LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f));
-        TextView label = text(context, "NG Authenticator", 15, dark ? Theme.getColor(Theme.key_windowBackgroundWhiteBlackText) : 0xFF0284C7, true);
+        TextView label = text(context, "PayaGram Guard", 15, dark ? Theme.getColor(Theme.key_windowBackgroundWhiteBlackText) : 0xFF0284C7, true);
         labels.addView(label);
         TextView status = text(context, NGSafety.isEnabled(context) ? "Enabled · code required before main page" : "Disabled by default", 12, dark ? Theme.getColor(Theme.key_windowBackgroundWhiteGrayText2) : 0xFF059669, false);
         labels.addView(status);
@@ -171,11 +171,11 @@ public class NGSafetyActivity extends BaseFragment {
                     showSetup(context, pendingSecret);
                 } catch (Exception e) {
                     setToggleSilently(toggle, false);
-                    toast(context, "Secure storage is unavailable. NG Authenticator was not enabled.");
+                    toast(context, "Secure storage is unavailable. PayaGram Guard was not enabled.");
                 }
             } else {
                 new AlertDialog.Builder(context)
-                        .setTitle("Disable NG Authenticator?")
+                        .setTitle("Disable PayaGram Guard?")
                         .setMessage("This removes the local authenticator secret and unused backup codes. Telegram login is not changed.")
                         .setNegativeButton("Cancel", (dialog, which) -> setToggleSilently(toggle, true))
                         .setPositiveButton("Disable", (dialog, which) -> {
@@ -219,8 +219,8 @@ public class NGSafetyActivity extends BaseFragment {
         Button details = button(context, "Details and recovery help");
         content.addView(details, params(0, 8));
         details.setOnClickListener(v -> new AlertDialog.Builder(context)
-                .setTitle("NG Authenticator · Help")
-                .setMessage("NG Authenticator is an optional local protection layer added after Telegram login. It does not replace Telegram OTP or Telegram Two-Step Verification.\n\nSetup: scan the QR code with an authenticator app, or enter the displayed secret manually, then verify a current six-digit code.\n\nBackup codes: save all 15 codes somewhere private and secure. Each code works once; used codes cannot be reused. Do not share your secret or backup codes.\n\nIf you disable NG Authenticator, its local secret and unused backup codes are cleared. If you lose both your authenticator and backup codes, you may lose access to this local protection flow.")
+                .setTitle("PayaGram Guard · Help")
+                .setMessage("PayaGram Guard is an optional local protection layer added after Telegram login. It does not replace Telegram OTP or Telegram Two-Step Verification.\n\nSetup: scan the QR code with an authenticator app, or enter the displayed secret manually, then verify a current six-digit code.\n\nBackup codes: save all 15 codes somewhere private and secure. Each code works once; used codes cannot be reused. Do not share your secret or backup codes.\n\nIf you disable PayaGram Guard, its local secret and unused backup codes are cleared. If you lose both your authenticator and backup codes, you may lose access to this local protection flow.")
                 .setPositiveButton("Got it", null)
                 .show());
     }
@@ -248,7 +248,7 @@ public class NGSafetyActivity extends BaseFragment {
         brandLogoParams.bottomMargin = AndroidUtilities.dp(8);
         content.addView(brandLogo, brandLogoParams);
 
-        addTitle(context, "NG Authenticator");
+        addTitle(context, "PayaGram Guard");
         addText(context, "Scan this QR code, or add the secret manually. Then enter the current six-digit code to confirm setup.");
         ImageView qr = new ImageView(context);
         qr.setAdjustViewBounds(true);
@@ -296,7 +296,7 @@ public class NGSafetyActivity extends BaseFragment {
         content.addView(copy, params(0, 8));
         copy.setOnClickListener(v -> {
             ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-            if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("NG Authenticator secret", secret));
+            if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("PayaGram Guard secret", secret));
             toast(context, "Secret copied");
         });
         buildCodeEntry(context, false);
@@ -371,7 +371,7 @@ public class NGSafetyActivity extends BaseFragment {
             StringBuilder all = new StringBuilder();
             for (int i = 0; i < backups.size(); i++) all.append(i + 1).append(". ").append(backups.get(i)).append('\n');
             ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
-            if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("NG Authenticator backup codes", all.toString()));
+            if (clipboard != null) clipboard.setPrimaryClip(ClipData.newPlainText("PayaGram Guard backup codes", all.toString()));
             toast(context, "Backup codes copied");
         });
         Button done = button(context, "Finish");
@@ -399,7 +399,7 @@ public class NGSafetyActivity extends BaseFragment {
         logoParams.gravity = Gravity.CENTER_HORIZONTAL;
         hero.addView(heroLogo, logoParams);
 
-        TextView heroTitle = text(context, gate ? "Unlock NayaGram" : "Verify NG Authenticator", 24, Theme.isCurrentThemeDark() ? Theme.getColor(Theme.key_windowBackgroundWhiteBlackText) : 0xFF0284C7, true);
+        TextView heroTitle = text(context, gate ? "Unlock PayaGram" : "Verify PayaGram Guard", 24, Theme.isCurrentThemeDark() ? Theme.getColor(Theme.key_windowBackgroundWhiteBlackText) : 0xFF0284C7, true);
         heroTitle.setGravity(Gravity.CENTER);
         heroTitle.setPadding(0, AndroidUtilities.dp(10), 0, AndroidUtilities.dp(4));
         hero.addView(heroTitle, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
@@ -468,7 +468,7 @@ public class NGSafetyActivity extends BaseFragment {
             ContentValues values = new ContentValues();
             values.put(MediaStore.Images.Media.DISPLAY_NAME, "NG-Authenticator-QR.png");
             values.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
-            values.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/NayaGram");
+            values.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/PayaGram");
             values.put(MediaStore.Images.Media.IS_PENDING, 1);
             android.net.Uri imageUri = context.getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, values);
             if (imageUri == null) throw new IllegalStateException("Could not create image entry");
@@ -482,7 +482,7 @@ public class NGSafetyActivity extends BaseFragment {
             ContentValues ready = new ContentValues();
             ready.put(MediaStore.Images.Media.IS_PENDING, 0);
             context.getContentResolver().update(imageUri, ready, null, null);
-            toast(context, "QR saved to Pictures/NayaGram");
+            toast(context, "QR saved to Pictures/PayaGram");
         } catch (Exception e) {
             toast(context, "Could not save QR code. Keep the secret private.");
         } finally {

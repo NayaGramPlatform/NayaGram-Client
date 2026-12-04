@@ -1566,10 +1566,10 @@ public class SharedConfig {
     public static void checkSaveToGalleryFiles() {
         Utilities.globalQueue.postRunnable(() -> {
             try {
-                File telegramPath = new File(Environment.getExternalStorageDirectory(), "NayaGram");
-                File imagePath = new File(telegramPath, "NayaGram Images");
+                File telegramPath = new File(Environment.getExternalStorageDirectory(), "PayaGram");
+                File imagePath = new File(telegramPath, "PayaGram Images");
                 imagePath.mkdir();
-                File videoPath = new File(telegramPath, "NayaGram Video");
+                File videoPath = new File(telegramPath, "PayaGram Video");
                 videoPath.mkdir();
 
                 if (!BuildVars.NO_SCOPED_STORAGE) {

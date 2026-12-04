@@ -1,15 +1,15 @@
 {
   "project_info": {
     "project_number": "000000000000",
-    "project_id": "nayagram-platform-public",
-    "storage_bucket": "nayagram-platform-public.appspot.com"
+    "project_id": "payagram-platform-public",
+    "storage_bucket": "payagram-platform-public.appspot.com"
   },
   "client": [
     {
       "client_info": {
         "mobilesdk_app_id": "1:000000000000:android:0000000000000000000001",
         "android_client_info": {
-          "package_name": "org.nayagram.platform"
+          "package_name": "org.payagram.platform"
         }
       },
       "oauth_client": [],
@@ -28,7 +28,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:000000000000:android:0000000000000000000002",
         "android_client_info": {
-          "package_name": "org.nayagram.platform.beta"
+          "package_name": "org.payagram.platform.beta"
         }
       },
       "oauth_client": [],
@@ -47,7 +47,7 @@
       "client_info": {
         "mobilesdk_app_id": "1:000000000000:android:0000000000000000000003",
         "android_client_info": {
-          "package_name": "org.nayagram.platform.web"
+          "package_name": "org.payagram.platform.web"
         }
       },
       "oauth_client": [],

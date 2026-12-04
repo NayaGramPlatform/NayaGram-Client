@@ -2515,14 +2515,14 @@ public class ImageLoader {
                     try {
                         if (ApplicationLoader.applicationContext.getExternalMediaDirs().length > 0) {
                             publicMediaDir = getPublicStorageDir();
-                            publicMediaDir = resolveNayaGramDir(publicMediaDir, "Telegram", "NayaGram", true);
+                            publicMediaDir = resolveNayaGramDir(publicMediaDir, "Telegram", "PayaGram", true);
                             publicMediaDir.mkdirs();
                         }
                     } catch (Exception e) {
                         FileLog.e(e);
                     }
                     newPath = ApplicationLoader.applicationContext.getExternalFilesDir(null);
-                    telegramPath = resolveNayaGramDir(newPath, "Telegram", "NayaGram", true);
+                    telegramPath = resolveNayaGramDir(newPath, "Telegram", "PayaGram", true);
                 } else {
                     boolean isSdCard = !TextUtils.isEmpty(SharedConfig.storageCacheDir) && path.getAbsolutePath().startsWith(SharedConfig.storageCacheDir);
                     boolean isAppPrivate = false;
@@ -2533,7 +2533,7 @@ public class ImageLoader {
                             isAppPrivate = true;
                         }
                     }
-                    telegramPath = resolveNayaGramDir(path, "Telegram", "NayaGram", isAppPrivate);
+                    telegramPath = resolveNayaGramDir(path, "Telegram", "PayaGram", isAppPrivate);
                 }
                 telegramPath.mkdirs();
 
@@ -2543,7 +2543,7 @@ public class ImageLoader {
                         File dir = dirs.get(a);
                         if (dir != null && !TextUtils.isEmpty(SharedConfig.storageCacheDir) && dir.getAbsolutePath().startsWith(SharedConfig.storageCacheDir)) {
                             path = dir;
-                            telegramPath = resolveNayaGramDir(path, "Telegram", "NayaGram", true);
+                            telegramPath = resolveNayaGramDir(path, "Telegram", "PayaGram", true);
                             telegramPath.mkdirs();
                             break;
                         }
@@ -2552,7 +2552,7 @@ public class ImageLoader {
 
                 if (telegramPath.isDirectory()) {
                     try {
-                        File imagePath = resolveNayaGramDir(telegramPath, "Telegram Images", "NayaGram Images", true);
+                        File imagePath = resolveNayaGramDir(telegramPath, "Telegram Images", "PayaGram Images", true);
                         imagePath.mkdir();
                         if (imagePath.isDirectory() && canMoveFiles(cachePath, imagePath, FileLoader.MEDIA_DIR_IMAGE)) {
                             mediaDirs.put(FileLoader.MEDIA_DIR_IMAGE, imagePath);
@@ -2565,7 +2565,7 @@ public class ImageLoader {
                     }
 
                     try {
-                        File videoPath = resolveNayaGramDir(telegramPath, "Telegram Video", "NayaGram Video", true);
+                        File videoPath = resolveNayaGramDir(telegramPath, "Telegram Video", "PayaGram Video", true);
                         videoPath.mkdir();
                         if (videoPath.isDirectory() && canMoveFiles(cachePath, videoPath, FileLoader.MEDIA_DIR_VIDEO)) {
                             mediaDirs.put(FileLoader.MEDIA_DIR_VIDEO, videoPath);
@@ -2578,7 +2578,7 @@ public class ImageLoader {
                     }
 
                     try {
-                        File audioPath = resolveNayaGramDir(telegramPath, "Telegram Audio", "NayaGram Audio", true);
+                        File audioPath = resolveNayaGramDir(telegramPath, "Telegram Audio", "PayaGram Audio", true);
                         audioPath.mkdir();
                         if (audioPath.isDirectory() && canMoveFiles(cachePath, audioPath, FileLoader.MEDIA_DIR_AUDIO)) {
                             AndroidUtilities.createEmptyFile(new File(audioPath, ".nomedia"));
@@ -2592,7 +2592,7 @@ public class ImageLoader {
                     }
 
                     try {
-                        File documentPath = resolveNayaGramDir(telegramPath, "Telegram Documents", "NayaGram Documents", true);
+                        File documentPath = resolveNayaGramDir(telegramPath, "Telegram Documents", "PayaGram Documents", true);
                         documentPath.mkdir();
                         if (documentPath.isDirectory() && canMoveFiles(cachePath, documentPath, FileLoader.MEDIA_DIR_DOCUMENT)) {
                             AndroidUtilities.createEmptyFile(new File(documentPath, ".nomedia"));
@@ -2606,7 +2606,7 @@ public class ImageLoader {
                     }
 
                     try {
-                        File normalNamesPath = resolveNayaGramDir(telegramPath, "Telegram Files", "NayaGram Files", true);
+                        File normalNamesPath = resolveNayaGramDir(telegramPath, "Telegram Files", "PayaGram Files", true);
                         normalNamesPath.mkdir();
                         if (normalNamesPath.isDirectory() && canMoveFiles(cachePath, normalNamesPath, FileLoader.MEDIA_DIR_FILES)) {
                             AndroidUtilities.createEmptyFile(new File(normalNamesPath, ".nomedia"));
@@ -2620,7 +2620,7 @@ public class ImageLoader {
                     }
 
                     try {
-                        File normalNamesPath = resolveNayaGramDir(telegramPath, "Telegram Stories", "NayaGram Stories", true);
+                        File normalNamesPath = resolveNayaGramDir(telegramPath, "Telegram Stories", "PayaGram Stories", true);
                         normalNamesPath.mkdir();
                         if (normalNamesPath.isDirectory() && canMoveFiles(cachePath, normalNamesPath, FileLoader.MEDIA_DIR_STORIES)) {
                             AndroidUtilities.createEmptyFile(new File(normalNamesPath, ".nomedia"));
@@ -2635,7 +2635,7 @@ public class ImageLoader {
                 }
                 if (publicMediaDir != null && publicMediaDir.isDirectory()) {
                     try {
-                        File imagePath = resolveNayaGramDir(publicMediaDir, "Telegram Images", "NayaGram Images", true);
+                        File imagePath = resolveNayaGramDir(publicMediaDir, "Telegram Images", "PayaGram Images", true);
                         imagePath.mkdir();
                         if (imagePath.isDirectory() && canMoveFiles(cachePath, imagePath, FileLoader.MEDIA_DIR_IMAGE)) {
                             mediaDirs.put(FileLoader.MEDIA_DIR_IMAGE_PUBLIC, imagePath);
@@ -2648,7 +2648,7 @@ public class ImageLoader {
                     }
 
                     try {
-                        File videoPath = resolveNayaGramDir(publicMediaDir, "Telegram Video", "NayaGram Video", true);
+                        File videoPath = resolveNayaGramDir(publicMediaDir, "Telegram Video", "PayaGram Video", true);
                         videoPath.mkdir();
                         if (videoPath.isDirectory() && canMoveFiles(cachePath, videoPath, FileLoader.MEDIA_DIR_VIDEO)) {
                             mediaDirs.put(FileLoader.MEDIA_DIR_VIDEO_PUBLIC, videoPath);

@@ -70,7 +70,7 @@ public final class NGVoiceDemoPlayer {
 
     private static final String GOOGLE_TTS_PACKAGE = "com.google.android.tts";
     private static final String ENGLISH_DEMO_TEXT =
-            "Hello! Welcome to NayaGram Voice Studio. This is your live voice preview.";
+            "Hello! Welcome to PayaGram Voice Studio. This is your live voice preview.";
 
     private static final ExecutorService WORKER = Executors.newSingleThreadExecutor(r -> {
         Thread t = new Thread(r, "NGVoiceDemoWorker");

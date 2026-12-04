@@ -9731,10 +9731,10 @@ public class LaunchActivity extends BasePermissionsActivity implements INavigati
                 AndroidUtilities.runOnUIThread(() -> {
                     if (isFinishing()) return;
                     AlertDialog.Builder b = new AlertDialog.Builder(this);
-                    b.setTitle("Welcome to NayaGram! 🇧🇩");
-                    b.setMessage("Join our official channel @NayaGramPro to receive the latest updates, exclusive features, themes, and community support.");
-                    b.setPositiveButton("Join @NayaGramPro", (dialog, which) -> {
-                        org.telegram.messenger.browser.Browser.openUrl(this, "https://t.me/NayaGramPro");
+                    b.setTitle("Welcome to PayaGram! 🇧🇩");
+                    b.setMessage("Join our official channel @PayaGramPro to receive the latest updates, exclusive features, themes, and community support.");
+                    b.setPositiveButton("Join @PayaGramPro", (dialog, which) -> {
+                        org.telegram.messenger.browser.Browser.openUrl(this, "https://t.me/PayaGramPro");
                     });
                     b.setNegativeButton("Later", null);
                     b.show();

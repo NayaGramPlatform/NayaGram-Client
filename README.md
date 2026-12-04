@@ -1,58 +1,39 @@
 <div align="center">
 
-# 💎 NayaGram Messenger for Android
-### Official Open-Source Client Repository (`NayaGram-Client`)
+# PayaGram Messenger (`org.payagram.platform`)
+### Official Open-Source Android & Web PWA Client (`rabbinfo/PayaGramAndroid`)
 
-<img src="https://i.postimg.cc/Ssc2vBFJ/Naya-Gram-Platform-Open-Source.png" width="720" alt="NayaGram Platform Open Source" />
-
-<p>
-  <a href="https://t.me/NayaGramPro"><img src="https://img.shields.io/badge/Telegram-@NayaGramPro-2CA5E0?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/></a>
-  <a href="https://x.com/NayaGramPro"><img src="https://img.shields.io/badge/Twitter%20%2F%20X-@NayaGramPro-000000?style=flat-square&logo=x&logoColor=white" alt="Twitter"/></a>
-  <a href="https://youtube.com/@NayaGramPro"><img src="https://img.shields.io/badge/YouTube-@NayaGramPro-FF0000?style=flat-square&logo=youtube&logoColor=white" alt="YouTube"/></a>
-  <a href="https://facebook.com/NayaGramPro"><img src="https://img.shields.io/badge/Facebook-@NayaGramPro-1877F2?style=flat-square&logo=facebook&logoColor=white" alt="Facebook"/></a>
-  <a href="mailto:support.nayagram@gmail.com"><img src="https://img.shields.io/badge/Email-support.nayagram@gmail.com-D14836?style=flat-square&logo=gmail&logoColor=white" alt="Support Email"/></a>
-</p>
+**Maintained by MD RABBI MIA (`@rabbinfo`)**
 
 </div>
 
-[**NayaGram**](https://t.me/NayaGramPro) is an independent, fast, and privacy-focused messaging client for Android built on the official open-source Telegram Android codebase.
-
-This repository ([**NayaGramPlatform/NayaGram-Client**](https://github.com/NayaGramPlatform/NayaGram-Client)) hosts the public open-source code for **NayaGram for Android**.
+[**PayaGram**](https://github.com/rabbinfo/PayaGramAndroid) is an independent, fast, and privacy-focused messaging client for Android and Web PWA built on Telegram's open-source MTProto architecture, featuring **Voice Studio Pro** and **PayaGram Guard 2FA**.
 
 | Property | Value |
 | :--- | :--- |
-| **Application ID (Google Play)** | `org.nayagram.platform` ([**View on Google Play**](https://play.google.com/store/apps/details?id=org.nayagram.platform)) |
-| **Current Version** | `v4.26.91 NG` (**Build `4113`**) |
+| **Application ID (Android)** | `org.payagram.platform` |
+| **Web / PWA Package** | `payagram-web` (`PayaGram Messenger`) |
+| **Repository** | [**rabbinfo/PayaGramAndroid**](https://github.com/rabbinfo/PayaGramAndroid) |
+| **Current Version** | `v4.26.94 PG` (**Build `4116`**) |
 | **License** | [**GNU General Public License v2.0 or later**](LICENSE) |
-| **Privacy Policy** | [**NayaGram Privacy Policy**](https://nayagramplatform.github.io/PrivacyArticleCenter/) |
 
 ---
 
-## 📋 Disclosure & Compliance
-- **Unofficial Client Notice:** NayaGram is an independent third-party client powered by the Telegram API. It is not affiliated with Telegram FZ-LLC / Telegram Messenger Inc.
-- **Open-Source Security Hygiene:** Private API credentials (`TELEGRAM_API_ID`, `TELEGRAM_API_HASH`), production `google-services.json`, Google Maps API keys, and signing keystores/passwords are **intentionally excluded or replaced with safe placeholders**.
-- **Full Source Parity:** Application source code (`TMessagesProj`, `TMessagesProj_App`, native C++ submodules, and resources) matches the `v4.26.91 NG` (**Build `4113`**) release.
+## Disclosure & Compliance
+- **Unofficial Client Notice:** PayaGram is an independent third-party client powered by the Telegram API. It is not affiliated with Telegram FZ-LLC / Telegram Messenger Inc.
+- **Open-Source Security Hygiene:** Private API credentials (`TELEGRAM_API_ID`, `TELEGRAM_API_HASH`), production `google-services.json`, Google Maps API keys, and signing keystores/passwords are excluded or parameterized via CI secrets.
 
 ---
 
-## 🛠️ Creating & Building Your NayaGram Application
+## Building & Downloading via GitHub Actions
 
-Developers building from this source code must follow Telegram's API terms and the **GNU GPL v2+** license:
-
-1. **Obtain your own `api_id` and `api_hash`** by logging in at [**https://my.telegram.org**](https://my.telegram.org) (see [**official guide**](https://core.telegram.org/api/obtaining_api_id)).
-2. **Do not** use the name *Telegram* for your app — clearly inform users that your application is an independent client.
-3. **Do not** reuse Telegram's official logo (white paper plane in a blue circle) as your application icon.
-4. Carefully follow Telegram's [**Security Guidelines**](https://core.telegram.org/mtproto/security_guidelines) to protect user data and privacy.
-5. Publish **your modified source code** under GNU GPL v2+ to remain compliant with the open-source license.
-
-### 📚 API & Protocol Documentation
-- **Telegram API Manuals:** [**https://core.telegram.org/api**](https://core.telegram.org/api)
-- **MTProto Protocol Manuals:** [**https://core.telegram.org/mtproto**](https://core.telegram.org/mtproto)
-- **API Key Portal:** [**https://my.telegram.org**](https://my.telegram.org)
+1. Open the **Actions** tab in [**rabbinfo/PayaGramAndroid**](https://github.com/rabbinfo/PayaGramAndroid/actions).
+2. Run **Build PayaGram AAB & APK** to produce `PayaGram-Release-APK` (`PayaGram-Release.apk`) and `PayaGram-Release-AAB` (`PayaGram-Release.aab`).
+3. Run **Build PayaGram Web & PWA** to produce `PayaGram-Web-PWA` (`dist/`).
 
 ---
 
-## ⚙️ Compilation Guide
+## Android Compilation Guide
 
 ### Prerequisites
 - **JDK 17** (Temurin / OpenJDK 17)
@@ -63,67 +44,39 @@ Developers building from this source code must follow Telegram's API terms and t
 
 1. **Clone the repository with all native submodules:**
    ```bash
-   git clone --recursive --shallow-submodules https://github.com/NayaGramPlatform/NayaGram-Client.git NayaGram
-   cd NayaGram
-   ```
-   *(If you forgot `--recursive`, run:)*
-   ```bash
-   git submodule sync --recursive
-   git submodule update --init --recursive --depth=1
+   git clone --recursive --shallow-submodules https://github.com/rabbinfo/PayaGramAndroid.git PayaGramAndroid
+   cd PayaGramAndroid
    ```
 
-2. **Configure your Telegram API credentials:**  
-   Register your app at [**https://my.telegram.org**](https://my.telegram.org) to get your `TELEGRAM_API_ID` and `TELEGRAM_API_HASH`, then supply them via environment variables or Gradle `-P` properties (`TMessagesProj/build.gradle` injects them automatically into `BuildConfig`):
+2. **Configure your Telegram API credentials:**
+   Register at [**https://my.telegram.org**](https://my.telegram.org) and export `TELEGRAM_API_ID` and `TELEGRAM_API_HASH`:
    ```bash
    export TELEGRAM_API_ID=YOUR_API_ID
    export TELEGRAM_API_HASH=YOUR_API_HASH
    ```
 
-3. **Configure Firebase & Google Maps (optional for push notifications / map previews):**
-   - Replace the `google-services.json` files (in `TMessagesProj_App/`, `TMessagesProj/`, etc.) with your own Firebase Console configuration for `org.nayagram.platform` and `org.nayagram.platform.beta`.
-   - Set your Google Maps Android API key for `com.google.android.maps.v2.API_KEY` inside `TMessagesProj/config/*/AndroidManifest*.xml`.
+3. **Configure Firebase & Signing:**
+   - Replace `google-services.json` with your Firebase configuration for `org.payagram.platform` and `org.payagram.platform.beta`.
+   - Supply your signing keystore via environment variables or `-P` flags:
+     ```bash
+     export RELEASE_KEYSTORE_PATH=/path/to/payagrampro.jks
+     export RELEASE_STORE_PASSWORD=your_store_password
+     export RELEASE_KEY_PASSWORD=your_key_password
+     export RELEASE_KEY_ALIAS=payagrampro_key
+     ```
 
-4. **Configure Release Signing (for signed APK / AAB builds):**  
-   Supply your keystore path and passwords via environment variables or `-P` flags (never commit keystores or passwords):
-   ```bash
-   export RELEASE_KEYSTORE_PATH=/path/to/your-release.jks
-   export RELEASE_STORE_PASSWORD=your_store_password
-   export RELEASE_KEY_PASSWORD=your_key_password
-   export RELEASE_KEY_ALIAS=your_key_alias
-   ```
-
-5. **Open in Android Studio** using **File → Open** (do **not** use Import) or build via terminal.
-
----
-
-## 💻 Terminal Build Commands
+### Terminal Build Commands
 
 | Build Target | Command |
 | :--- | :--- |
 | **Debug APK** | `./gradlew :TMessagesProj_App:assembleAfatDebug` |
 | **Universal Release APK** | `./gradlew :TMessagesProj_App:assembleAfatRelease` |
 | **Google Play AAB (SDK 24+)** | `./gradlew :TMessagesProj_App:bundleBundleAfat_SDK23Release` |
-| **Google Play AAB (Default)** | `./gradlew :TMessagesProj_App:bundleBundleAfatRelease` |
+| **Web & PWA Bundle** | `npm install && npm run build` |
 
 ---
 
-## 🌍 Localization & Community
-
-We welcome community contributions for translations, bug fixes, and improvements. Pull requests are welcome, or contact us at [**support.nayagram@gmail.com**](mailto:support.nayagram@gmail.com).
-
-- **Telegram Channel:** [**@NayaGramPro**](https://t.me/NayaGramPro)
-- **Twitter / X:** [**@NayaGramPro**](https://x.com/NayaGramPro)
-- **YouTube:** [**@NayaGramPro**](https://youtube.com/@NayaGramPro)
-- **Facebook:** [**@NayaGramPro**](https://facebook.com/NayaGramPro)
-- **Support Email:** [**support.nayagram@gmail.com**](mailto:support.nayagram@gmail.com)
-
----
-
-## 📜 License & Trademarks
-- Licensed under the [**GNU General Public License v2.0 or later**](LICENSE) *(see also [README_TELEGRAM.md](README_TELEGRAM.md))*.
-- **Copyright © 2026 𝐍𝐚𝐲𝐚𝐆𝐫𝐚𝐦 𝐏𝐥𝐚𝐭𝐟𝐨𝐫𝐦.** All rights reserved.
-- **Telegram** is a registered trademark of Telegram FZ-LLC / Telegram Messenger Inc.
-
-<p align="center">
-  <sub>Built with dedication, passion, and integrity by <b>𝐍𝐚𝐲𝐚𝐆𝐫𝐚𝐦 𝐏𝐥𝐚𝐭𝐟𝐨𝐫𝐦</b>.</sub>
-</p>
+## Credits & License
+- **Maintainer:** MD RABBI MIA (`@rabbinfo`)
+- **Upstream Attribution:** Built with credits to [**NayaGram Platform**](https://github.com/NayaGramPlatform/NayaGram-Client) and **Telegram Open-Source** (`README_TELEGRAM.md`).
+- Licensed under the [**GNU General Public License v2.0 or later**](LICENSE).

@@ -3774,7 +3774,7 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 {
                     String appCodeTitle = overrideTitle != null ? overrideTitle : getString(currentType == AUTH_TYPE_MESSAGE ? R.string.SentAppCodeTitle : R.string.SentSmsCodeTitle);
                     if (currentType == AUTH_TYPE_MESSAGE && overrideTitle == null && appCodeTitle != null && !appCodeTitle.toLowerCase().contains("telegram")) {
-                        appCodeTitle = appCodeTitle.replace("NayaGram", "NayaGram or TeleGram");
+                        appCodeTitle = appCodeTitle.replace("PayaGram", "PayaGram or TeleGram");
                     }
                     titleTextView.setText(appCodeTitle);
                 }
@@ -4003,8 +4003,8 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                                     .setTitle("Didn't get the login code?")
                                     .setMessage(AndroidUtilities.replaceTags(
                                             "We requested a login code for **" + phone + "** from Telegram servers.\n\n"
-                                            + "• **Already have an account?** Open Telegram or NayaGram on your other logged-in device to read the 5-digit code.\n\n"
-                                            + "• **New phone number?** Telegram servers require first-time registration (Email / SMS) in the official Telegram app once. After creating your account there, return to NayaGram and enter the 5-digit code."
+                                            + "• **Already have an account?** Open Telegram or PayaGram on your other logged-in device to read the 5-digit code.\n\n"
+                                            + "• **New phone number?** Telegram servers require first-time registration (Email / SMS) in the official Telegram app once. After creating your account there, return to PayaGram and enter the 5-digit code."
                                     ))
                                     .setPositiveButton("Open Telegram", (dialog, which) -> {
                                         try {
@@ -4471,14 +4471,14 @@ public class LoginActivity extends BaseFragment implements NotificationCenter.No
                 if (currentType == AUTH_TYPE_MESSAGE) {
                     String rawSentApp = LocaleController.formatString("SentAppCodeWithPhone", R.string.SentAppCodeWithPhone, LocaleController.addNbsp(number));
                     if (rawSentApp != null) {
-                        rawSentApp = rawSentApp.replace("**NayaGram** app", "**NayaGram Or TeleGram App**")
-                                               .replace("**Telegram** app", "**NayaGram Or TeleGram App**")
-                                               .replace("**NayaGram** অ্যাপে", "**NayaGram Or TeleGram App**-এ");
+                        rawSentApp = rawSentApp.replace("**PayaGram** app", "**PayaGram Or TeleGram App**")
+                                               .replace("**Telegram** app", "**PayaGram Or TeleGram App**")
+                                               .replace("**PayaGram** অ্যাপে", "**PayaGram Or TeleGram App**-এ");
                     }
                     SpannableStringBuilder ssb = AndroidUtilities.replaceTags(rawSentApp);
-                    int hlIdx = TextUtils.indexOf(ssb, "NayaGram Or TeleGram App");
+                    int hlIdx = TextUtils.indexOf(ssb, "PayaGram Or TeleGram App");
                     if (hlIdx >= 0) {
-                        int hlEnd = hlIdx + "NayaGram Or TeleGram App".length();
+                        int hlEnd = hlIdx + "PayaGram Or TeleGram App".length();
                         ssb.setSpan(new android.text.style.ForegroundColorSpan(Theme.getColor(Theme.key_windowBackgroundWhiteBlueText4)), hlIdx, hlEnd, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
                     }
                     str = ssb;

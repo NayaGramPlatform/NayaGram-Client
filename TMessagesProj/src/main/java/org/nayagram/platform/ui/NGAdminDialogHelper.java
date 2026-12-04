@@ -44,7 +44,7 @@ public class NGAdminDialogHelper {
         titleCol.setOrientation(LinearLayout.VERTICAL);
 
         TextView title = new TextView(context);
-        title.setText("NG Admin & Leadership");
+        title.setText("PayaGram Admin & Leadership");
         title.setTextSize(17);
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
         title.setTextColor(Theme.getColor(Theme.key_dialogTextBlack));
@@ -74,9 +74,9 @@ public class NGAdminDialogHelper {
         }), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 10));
 
         // Card 3: Official Support Channel @NayaGramPro
-        layout.addView(createAdminCard(context, "📢", "Official Support Channel", "@NayaGramPro", 0xFF10B981, v -> {
+        layout.addView(createAdminCard(context, "📢", "Official Support Channel", "@PayaGramPro", 0xFF10B981, v -> {
             if (dialogHolder[0] != null) dialogHolder[0].dismiss();
-            MessagesController.getInstance(currentAccount).openByUserName("NayaGramPro", fragment, 1);
+            MessagesController.getInstance(currentAccount).openByUserName("PayaGramPro", fragment, 1);
         }), LayoutHelper.createLinear(LayoutHelper.MATCH_PARENT, LayoutHelper.WRAP_CONTENT, 0, 0, 0, 16));
 
         // Close Button

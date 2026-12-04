@@ -85,7 +85,7 @@ public class NGAutoLockActivity extends BaseFragment {
     @Override
     public View createView(Context context) {
         actionBar.setAllowOverlayTitle(true);
-        actionBar.setTitle("Auto-lock NayaGram");
+        actionBar.setTitle("Auto-lock PayaGram");
         actionBar.setBackButtonImage(R.drawable.ic_ab_back);
         actionBar.setActionBarMenuOnItemClick(new ActionBar.ActionBarMenuOnItemClick() {
             @Override
@@ -115,7 +115,7 @@ public class NGAutoLockActivity extends BaseFragment {
         fragmentView = scroll;
 
         TextView title = new TextView(context);
-        title.setText("Auto-lock NayaGram");
+        title.setText("Auto-lock PayaGram");
         title.setTextSize(22);
         title.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteBlackText));
         title.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
@@ -123,7 +123,7 @@ public class NGAutoLockActivity extends BaseFragment {
         root.addView(title);
 
         TextView description = new TextView(context);
-        description.setText("Choose when auto-lock should activate after NayaGram goes to the background. NG Authenticator must be enabled for this lock to require verification.");
+        description.setText("Choose when auto-lock should activate after PayaGram goes to the background. PayaGram Guard must be enabled for this lock to require verification.");
         description.setTextSize(13);
         description.setTextColor(Theme.getColor(Theme.key_windowBackgroundWhiteGrayText2));
         description.setLineSpacing(AndroidUtilities.dp(2), 1.05f);
@@ -415,7 +415,7 @@ public class NGAutoLockActivity extends BaseFragment {
         if (NGSafety.isEnabled(context)) {
             Toast.makeText(context, "Auto-lock duration saved: " + NGSafety.getAutoLockDisplayString(finalMinutes), Toast.LENGTH_LONG).show();
         } else {
-            Toast.makeText(context, "Duration saved, but Auto-lock is inactive. Enable NG Authenticator in NG Safety to activate it.", Toast.LENGTH_LONG).show();
+            Toast.makeText(context, "Duration saved, but Auto-lock is inactive. Enable PayaGram Guard in NG Safety to activate it.", Toast.LENGTH_LONG).show();
         }
         finishFragment();
     }
