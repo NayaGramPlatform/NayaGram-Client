@@ -1,6 +1,6 @@
 # 🚀 NayaGram Android — Developer & Contributor Build Guide
 
-Complete instructions for building **NayaGram Android** (`org.nayagram.platform`, **v4.26.75 NG / Build 4097**) from [**NayaGramPlatform/NayaGram-Client**](https://github.com/NayaGramPlatform/NayaGram-Client).
+Complete instructions for building **NayaGram Android** (`org.nayagram.platform`, **v4.26.75 NG / Build 4097**) from [**NayaGramPlatform/NayaGramAndroid**](https://github.com/NayaGramPlatform/NayaGramAndroid).
 
 ---
 
@@ -22,8 +22,8 @@ Complete instructions for building **NayaGram Android** (`org.nayagram.platform`
 NayaGram uses native C++ libraries (`boringssl`, `ffmpeg`, `libvpx`, `tgcalls`, `tdlib`, `media3`, etc.). Always clone with `--recursive`:
 
 ```bash
-git clone --recursive https://github.com/NayaGramPlatform/NayaGram-Client.git
-cd NayaGram-Client
+git clone --recursive https://github.com/NayaGramPlatform/NayaGramAndroid.git
+cd NayaGramAndroid
 ```
 
 *(If you already cloned without submodules, initialize them via:)*
@@ -82,6 +82,6 @@ For security, private API keys, Firebase configs, and signing keystores are neve
 ## 💻 5. Opening in Android Studio
 
 1. Open **Android Studio** and select **Open** *(do **not** choose Import)*.
-2. Select the `NayaGram-Client` root folder and wait for Gradle Sync to finish.
+2. Select the `NayaGramAndroid` root folder and wait for Gradle Sync to finish.
 3. Ensure `TELEGRAM_API_ID` and `TELEGRAM_API_HASH` are available in your environment or `local` Gradle properties *(never commit secrets to Git)*.
 4. In **Build Variants**, select `:TMessagesProj_App` → `afatDebug` or `afatRelease` and run.

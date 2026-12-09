@@ -1,6 +1,10 @@
 name: Build NayaGram AAB & APK
 
 on:
+  push:
+    branches: [ MasterPro, master, feature/nayagram-hub-step1 ]
+  pull_request:
+    branches: [ MasterPro, master ]
   workflow_dispatch:
 
 permissions:

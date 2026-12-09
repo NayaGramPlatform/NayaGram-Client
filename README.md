@@ -1,9 +1,10 @@
 <div align="center">
 
-# 💎 NayaGram Messenger for Android
-### Official Open-Source Client Repository (`NayaGram-Client`)
+# 💎 NayaGram Messenger for Android 
 
-<img src="https://i.postimg.cc/Ssc2vBFJ/Naya-Gram-Platform-Open-Source.png" width="720" alt="NayaGram Platform Open Source" />
+### Official Development Repository (`NayaGramAndroid`)
+
+<img src="https://i.postimg.cc/HxSxRdZF/Naya-Gram-Un-Official-Tele-Gram-Client-Platform.png" width="720" alt="NayaGram Unofficial Telegram Client Platform" />
 
 <p>
   <a href="https://t.me/NayaGramPro"><img src="https://img.shields.io/badge/Telegram-@NayaGramPro-2CA5E0?style=flat-square&logo=telegram&logoColor=white" alt="Telegram"/></a>
@@ -17,12 +18,12 @@
 
 [**NayaGram**](https://t.me/NayaGramPro) is an independent, fast, and privacy-focused messaging client for Android built on the official open-source Telegram Android codebase.
 
-This repository ([**NayaGramPlatform/NayaGram-Client**](https://github.com/NayaGramPlatform/NayaGram-Client)) hosts the public open-source code for **NayaGram for Android**.
+This repository ([**NayaGramPlatform/NayaGramAndroid**](https://github.com/NayaGramPlatform/NayaGramAndroid)) is the official NayaGram Android development repository (public sanitized open-source mirror: [**NayaGramPlatform/NayaGram-Client**](https://github.com/NayaGramPlatform/NayaGram-Client)).
 
 | Property | Value |
 | :--- | :--- |
 | **Application ID (Google Play)** | `org.nayagram.platform` ([**View on Google Play**](https://play.google.com/store/apps/details?id=org.nayagram.platform)) |
-| **Current Version** | `v4.26.105 NG` (**Build `4127`**) |
+| **Current Version** | `v4.26.106 NG` (**Build `4128`**) |
 | **License** | [**GNU General Public License v2.0 or later**](LICENSE) |
 | **Privacy Policy** | [**NayaGram Privacy Policy**](https://nayagramplatform.github.io/PrivacyArticleCenter/) |
 
@@ -30,8 +31,8 @@ This repository ([**NayaGramPlatform/NayaGram-Client**](https://github.com/NayaG
 
 ## 📋 Disclosure & Compliance
 - **Unofficial Client Notice:** NayaGram is an independent third-party client powered by the Telegram API. It is not affiliated with Telegram FZ-LLC / Telegram Messenger Inc.
-- **Open-Source Security Hygiene:** Private API credentials (`TELEGRAM_API_ID`, `TELEGRAM_API_HASH`), production `google-services.json`, Google Maps API keys, and signing keystores/passwords are **intentionally excluded or replaced with safe placeholders**.
-- **Full Source Parity:** Application source code (`TMessagesProj`, `TMessagesProj_App`, native C++ submodules, and resources) matches the `v4.26.105 NG` (**Build `4127`**) release.
+- **Build-Time Secrets:** `TELEGRAM_API_ID`, `TELEGRAM_API_HASH`, and release signing credentials are injected at build time via environment variables or CI secrets (`-P` flags) and are never hardcoded in source files.
+- **Full Source Parity:** Application source code (`TMessagesProj`, `TMessagesProj_App`, native C++ submodules, and resources) matches the `v4.26.106 NG` (**Build `4128`**) release.
 
 ---
 
@@ -63,7 +64,7 @@ Developers building from this source code must follow Telegram's API terms and t
 
 1. **Clone the repository with all native submodules:**
    ```bash
-   git clone --recursive --shallow-submodules https://github.com/NayaGramPlatform/NayaGram-Client.git NayaGram
+   git clone --recursive --shallow-submodules https://github.com/NayaGramPlatform/NayaGramAndroid.git NayaGram
    cd NayaGram
    ```
    *(If you forgot `--recursive`, run:)*
